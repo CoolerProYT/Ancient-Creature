@@ -13,9 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class ModDataGenerator {
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent.Client event) {
-        event.createWorldRegistryObjects(ModDataPackProvider.WORLD_BUILDER);
-        event.createReloadableRegistryObjects(ModDataPackProvider.RELOADABLE_BUILDER);
-        CompletableFuture<HolderLookup.Provider> modRegistries = event.getReloadableLookupProvider();
+        CompletableFuture<HolderLookup.Provider> modRegistries = event.getWorldLookupProvider();
         PackOutput output = event.getGenerator().getPackOutput();
 
         event.createProvider(ModLanguageProvider::new);

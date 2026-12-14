@@ -14,7 +14,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -93,7 +93,7 @@ public class FlatJigsawStructure extends Structure {
         ChunkPos chunkPos = context.chunkPos();
         int height = this.startHeight.sample(
             context.random(),
-            new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor())
+            VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor())
         );
         BlockPos startPos = new BlockPos(chunkPos.getMinBlockX(), height, chunkPos.getMinBlockZ());
 

@@ -69,8 +69,8 @@ public final class FieldGuideScreen extends Screen {
             }
         }
         this.layout();
-        this.scroll = Mth.clamp(previousScroll, 0, this.maxScroll());
-        this.chapterScroll = Mth.clamp(this.selected - this.visibleChapterRows() + 1, 0, this.maxChapterScroll());
+        this.scroll = Math.clamp(previousScroll, 0, this.maxScroll());
+        this.chapterScroll = Math.clamp(this.selected - this.visibleChapterRows() + 1, 0, this.maxChapterScroll());
     }
 
     private void openChapter(String id) {
@@ -92,7 +92,7 @@ public final class FieldGuideScreen extends Screen {
         } else if (this.selected >= this.chapterScroll + this.visibleChapterRows()) {
             this.chapterScroll = this.selected - this.visibleChapterRows() + 1;
         }
-        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
     }
 
     private void layout() {
@@ -140,7 +140,7 @@ public final class FieldGuideScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         this.extractTransparentBackground(graphics);
         int x0 = this.panelX;
         int y0 = this.panelY;
@@ -161,8 +161,10 @@ public final class FieldGuideScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        super.extractRenderState(graphics);
 
         int headerTextY = this.panelY + (HEADER_HEIGHT - this.font.lineHeight) / 2 + 1;
         graphics.text(this.font, this.title, this.panelX + PADDING, headerTextY, GOLD, false);
@@ -278,11 +280,11 @@ public final class FieldGuideScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (mouseX >= this.panelX && mouseX < this.panelX + SIDEBAR_WIDTH) {
-            this.chapterScroll = Mth.clamp(this.chapterScroll - (int) Math.signum(verticalAmount), 0, this.maxChapterScroll());
+            this.chapterScroll = Math.clamp(this.chapterScroll - (int) Math.signum(verticalAmount), 0, this.maxChapterScroll());
             return true;
         }
         if (mouseX >= this.panelX + SIDEBAR_WIDTH && mouseX < this.panelX + this.panelWidth) {
-            this.scroll = Mth.clamp(this.scroll - (int) Math.round(verticalAmount * SCROLL_STEP), 0, this.maxScroll());
+            this.scroll = Math.clamp(this.scroll - (int) Math.round(verticalAmount * SCROLL_STEP), 0, this.maxScroll());
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
@@ -291,8 +293,8 @@ public final class FieldGuideScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         switch (event.key()) {
-            case InputConstants.KEY_UP -> this.scroll = Mth.clamp(this.scroll - SCROLL_STEP, 0, this.maxScroll());
-            case InputConstants.KEY_DOWN -> this.scroll = Mth.clamp(this.scroll + SCROLL_STEP, 0, this.maxScroll());
+            case InputConstants.KEY_UP -> this.scroll = Math.clamp(this.scroll - SCROLL_STEP, 0, this.maxScroll());
+            case InputConstants.KEY_DOWN -> this.scroll = Math.clamp(this.scroll + SCROLL_STEP, 0, this.maxScroll());
             case InputConstants.KEY_PAGEUP, InputConstants.KEY_LEFT -> this.select(Math.max(0, this.selected - 1));
             case InputConstants.KEY_PAGEDOWN, InputConstants.KEY_RIGHT -> this.select(Math.min(this.chapters.size() - 1, this.selected + 1));
             default -> {

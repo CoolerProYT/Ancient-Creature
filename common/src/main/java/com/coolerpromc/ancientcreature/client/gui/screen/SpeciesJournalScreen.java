@@ -15,7 +15,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.core.Holder;
@@ -109,7 +109,7 @@ public final class SpeciesJournalScreen extends Screen {
                 this.filteredSpecies.add(species);
             }
         }
-        this.scrollOffset = Mth.clamp(this.scrollOffset, 0, this.maxScroll());
+        this.scrollOffset = Math.clamp(this.scrollOffset, 0, this.maxScroll());
     }
 
     private boolean isIdentified(Species species) {
@@ -143,7 +143,7 @@ public final class SpeciesJournalScreen extends Screen {
         } else if (index >= this.scrollOffset + this.visibleRows()) {
             this.scrollOffset = index - this.visibleRows() + 1;
         }
-        this.scrollOffset = Mth.clamp(this.scrollOffset, 0, this.maxScroll());
+        this.scrollOffset = Math.clamp(this.scrollOffset, 0, this.maxScroll());
     }
 
     private void updatePreviewEntity() {
@@ -167,9 +167,9 @@ public final class SpeciesJournalScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         this.extractTransparentBackground(graphics);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.panelX, this.panelY, 0, 0,
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.panelX, this.panelY, 0, 0,
             this.panelWidth, this.panelHeight, TEXTURE_WIDTH, TEXTURE_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
         int searchX = this.panelX + this.scaled(25);
         int searchY = this.panelY + this.scaled(48);
@@ -179,8 +179,11 @@ public final class SpeciesJournalScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        super.extractRenderState(graphics);
 
         long identified = this.allSpecies.stream().filter(this::isIdentified).count();
         graphics.text(this.font, Component.translatable("screen.ancientcreature.species_journal"), this.panelX + this.scaled(45), this.panelY + this.scaled(20), GOLD, false);
@@ -381,7 +384,7 @@ public final class SpeciesJournalScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (mouseX >= this.panelX && mouseX < this.panelX + this.listWidth) {
-            this.scrollOffset = Mth.clamp(this.scrollOffset - (int) Math.signum(verticalAmount), 0, this.maxScroll());
+            this.scrollOffset = Math.clamp(this.scrollOffset - (int) Math.signum(verticalAmount), 0, this.maxScroll());
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);

@@ -32,13 +32,13 @@ public abstract class MachineScreen<M extends MachineMenu> extends AbstractConta
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         UpgradePanel.draw(graphics, this.leftPos, this.topPos);
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int leftPos, int topPos) {
-        return super.hasClickedOutside(mouseX, mouseY, leftPos, topPos) && !UpgradePanel.contains(mouseX, mouseY, leftPos, topPos);
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
+        return super.hasClickedOutside(mouseX, mouseY) && !UpgradePanel.contains(mouseX, mouseY, this.leftPos, this.topPos);
     }
 }

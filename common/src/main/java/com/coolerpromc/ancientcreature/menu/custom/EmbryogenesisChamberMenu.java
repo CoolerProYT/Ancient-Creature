@@ -1,5 +1,7 @@
 package com.coolerpromc.ancientcreature.menu.custom;
 
+import net.minecraft.world.inventory.Slot;
+
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.block.entity.custom.DNAExtractorBlockEntity;
 import com.coolerpromc.ancientcreature.block.entity.custom.EmbryogenesisChamberBlockEntity;
@@ -38,7 +40,7 @@ public class EmbryogenesisChamberMenu extends MachineMenu {
         addSlot(new ContainerSlot(blockEntity.getEggContainer(), 0, 52, 34));
         addSlot(new ContainerSlot(blockEntity.getNutrientContainer(), 0, 70, 34));
         beginOutputs();
-        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 124, 34));
+        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 124, 34, Slot.Section.RESULT));
         addUpgradeSlots(blockEntity.getUpgrades());
     }
 

@@ -24,6 +24,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -147,5 +148,9 @@ public class SetFossilDataFunction extends LootItemConditionalFunction {
 
     public static LootItemConditionalFunction.Builder<?> setData(List<Holder<FossilPart>> validParts, List<Species> speciesPool, float completenessBonus, boolean chiselOreBonus) {
         return simpleBuilder(l -> new SetFossilDataFunction(l, validParts, speciesPool, completenessBonus, chiselOreBonus));
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 }

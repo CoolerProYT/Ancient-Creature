@@ -121,7 +121,7 @@ public record FlyBehavior(
                 int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 int lowest = ground + this.config.minAltitude();
                 int highest = Math.max(lowest, ground + this.config.maxAltitude());
-                y = Mth.clamp(y, lowest, Math.min(highest, level.getMaxY()));
+                y = Math.clamp(y, lowest, Math.min(highest, level.getMaxY()));
 
                 BlockPos candidate = new BlockPos(x, y, z);
                 if (level.isEmptyBlock(candidate) && level.isEmptyBlock(candidate.above())) {

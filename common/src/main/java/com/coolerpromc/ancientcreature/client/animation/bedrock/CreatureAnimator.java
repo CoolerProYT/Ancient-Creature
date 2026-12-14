@@ -79,7 +79,7 @@ public final class CreatureAnimator {
         BedrockClientEntity entity = appearance.entity();
         this.ctx.resources(MolangResources.NONE);
 
-        float delta = Float.isNaN(this.lastTime) ? 0.0F : Mth.clamp(nowSeconds - this.lastTime, 0.0F, 0.5F);
+        float delta = Float.isNaN(this.lastTime) ? 0.0F : Math.clamp(nowSeconds - this.lastTime, 0.0F, 0.5F);
         this.lastTime = nowSeconds;
         this.host.deltaTime(delta);
 
@@ -450,7 +450,7 @@ public final class CreatureAnimator {
             Quaternionf desired = new Quaternionf().rotationZYX(d.z * Mth.DEG_TO_RAD, d.y * Mth.DEG_TO_RAD, d.x * Mth.DEG_TO_RAD);
             Quaternionf local = parents.conjugate().mul(desired);
             Quaternionf current = new Quaternionf().rotationZYX(part.zRot, part.yRot, part.xRot);
-            Quaternionf blended = current.slerp(local, Mth.clamp(rotation.weight(), 0.0F, 1.0F));
+            Quaternionf blended = current.slerp(local, Math.clamp(rotation.weight(), 0.0F, 1.0F));
             Vector3f euler = blended.getEulerAnglesZYX(new Vector3f());
             part.setRotation(euler.x, euler.y, euler.z);
         }

@@ -37,7 +37,7 @@ public class IncubatorMenu extends MachineMenu {
 
         addSlot(new ContainerSlot(blockEntity.getInputContainer(), 0, 34, 34));
         beginOutputs();
-        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 124, 34));
+        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 124, 34, Slot.Section.RESULT));
         addUpgradeSlots(blockEntity.getUpgrades());
     }
 

@@ -617,13 +617,13 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
                 flying.setCanFloat(true);
                 this.navigation = flying;
                 this.moveControl = new FlyingMoveControl(this, 20, true);
-                this.lookControl = new LookControl(this);
+                this.lookControl = new StandardLookControl(this);
                 this.setPathfindingMalus(PathType.WATER, -1.0F);
             }
             case LAND -> {
                 this.navigation = new GroundPathNavigation(this, this.level());
                 this.moveControl = new MoveControl(this);
-                this.lookControl = new LookControl(this);
+                this.lookControl = new StandardLookControl(this);
                 this.setPathfindingMalus(PathType.WATER, PathType.WATER.getMalus());
             }
         }

@@ -24,16 +24,15 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
         super(menu, inventory, title);
     }
 
-    @WrapOperation(method = "extractRenderState", at = @At(target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", value = "INVOKE"))
-    private void renderBanners(CreativeModeInventoryScreen instance, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, Operation<Void> original) {
+    @WrapOperation(method = "extractRenderState", at = @At(target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", value = "INVOKE"))
+    private void renderBanners(CreativeModeInventoryScreen instance, GuiGraphicsExtractor graphics, Operation<Void> original) {
         if (selectedTab == ModCreativeTabs.TAB.get()) {
-            this.extractContents(graphics, mouseX, mouseY, a);
+            this.extractContents(graphics);
             BannerRenderer.render((CreativeModeInventoryScreen)(Object)this, graphics);
-            this.extractCarriedItem(graphics, mouseX, mouseY);
-            this.extractTooltip(graphics, mouseX, mouseY);
+            this.extractCarriedItem(graphics);
         }
         else{
-            original.call(instance, graphics, mouseX, mouseY, a);
+            original.call(instance, graphics);
         }
     }
 }

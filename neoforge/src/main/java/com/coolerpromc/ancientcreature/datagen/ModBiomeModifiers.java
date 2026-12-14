@@ -14,11 +14,17 @@ import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class ModBiomeModifiers {
+    // NeoForge runs registry bootstraps once for the global lookup and again for the pack, so collect the entries only once.
+    private static boolean initialized;
+
     private ModBiomeModifiers() {
     }
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context) {
-        AncientCreature.initBiomeModifier();
+        if (!initialized) {
+            initialized = true;
+            AncientCreature.initBiomeModifier();
+        }
 
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);

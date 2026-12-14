@@ -1,5 +1,7 @@
 package com.coolerpromc.ancientcreature.menu.custom;
 
+import net.minecraft.world.inventory.Slot;
+
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.block.entity.custom.FossilIdentificationChamberBlockEntity;
 import com.coolerpromc.ancientcreature.menu.MachineMenu;
@@ -33,7 +35,7 @@ public class FossilIdentificationChamberMenu extends MachineMenu {
 
         addSlot(new ContainerSlot(blockEntity.getInputContainer(), 0, 44, 34));
         beginOutputs();
-        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 116, 34));
+        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 116, 34, Slot.Section.RESULT));
         addUpgradeSlots(blockEntity.getUpgrades());
     }
 

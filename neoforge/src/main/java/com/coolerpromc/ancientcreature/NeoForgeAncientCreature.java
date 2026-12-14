@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 @Mod(Constants.MODID)
 @EventBusSubscriber(modid = Constants.MODID)
@@ -50,9 +50,9 @@ public class NeoForgeAncientCreature {
     }
 
     @SubscribeEvent
-    public static void onDataPackRegistryNewRegistry(DataPackRegistryEvent.NewRegistry event) {
+    public static void onNewDatapackRegistry(NewDatapackRegistryEvent event) {
         AncientCreature.initDatapackRegistry();
-        Services.REGISTRY.applyDatapackRegistryRegistrations(event::dataPackRegistry);
+        Services.REGISTRY.applyDatapackRegistryRegistrations(event::worldRegistry);
     }
 
     @SubscribeEvent

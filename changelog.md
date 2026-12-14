@@ -1,3 +1,6 @@
+## 26.4.0.0
+- Updated to Minecraft 26.4 (Fabric and NeoForge).
+
 ## 26.3.0.5
 - Fixed corrupted creature textures and geometry with Sodium 0.9.2, including when using Iris shaders.
 - Added six new dinosaurs, each with its own model, two skins, saddle and armor overlays, animations, original sounds, loot and fossils:

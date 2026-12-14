@@ -6,7 +6,11 @@ import net.minecraft.world.item.ItemStack;
 
 public class ContainerSlot extends Slot {
     public ContainerSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        this(container, slot, x, y, Slot.Section.INPUT);
+    }
+
+    public ContainerSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Override

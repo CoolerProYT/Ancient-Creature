@@ -13,10 +13,10 @@ import com.coolerpromc.ancientcreature.species.SpeciesDefinition;
 import com.coolerpromc.ancientcreature.species.SpeciesHungerProperties;
 import com.coolerpromc.ancientcreature.species.SpeciesManager;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.FloatArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -24,7 +24,9 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
@@ -39,17 +41,18 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public final class AncientCreatureCommand {
-    private static final SuggestionProvider<CommandSourceStack> SPECIES_SUGGESTIONS = (context, builder) -> SharedSuggestionProvider.suggestResource(SpeciesManager.SERVER.ids(), builder);
+    private static final SuggestionProvider<CommandSourceStack> SPECIES_SUGGESTIONS = SuggestionProviders.serverOnly(
+        (server, context, builder) -> SuggestionContext.suggestResource(SpeciesManager.SERVER.ids(), builder));
 
-    private static final SuggestionProvider<CommandSourceStack> ACTION_SUGGESTIONS = (context, builder) ->
-        SharedSuggestionProvider.suggest(Arrays.stream(AncientCreatureAction.values()).map(AncientCreatureAction::queryName), builder);
+    private static final SuggestionProvider<CommandSourceStack> ACTION_SUGGESTIONS = SuggestionProviders.serverOnly((server, context, builder) ->
+        SuggestionContext.suggest(Arrays.stream(AncientCreatureAction.values()).map(AncientCreatureAction::queryName), builder));
 
     private static final int HOLD = 0;
 
     private static final int DEFAULT_LOOP_PERIOD = 60;
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(Constants.MODID).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(Constants.MODID).requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
         root.then(Commands.literal("species")
             .then(Commands.literal("list").executes(AncientCreatureCommand::list))
@@ -65,20 +68,20 @@ public final class AncientCreatureCommand {
         root.then(Commands.literal("action")
             .then(Commands.argument("targets", EntityArgument.entities())
                 .executes(AncientCreatureCommand::queryAction)
-                .then(Commands.argument("action", StringArgumentType.word())
+                .then(Commands.argument("action", StringArgument.word())
                     .suggests(ACTION_SUGGESTIONS)
                     .executes(context -> setAction(context, HOLD))
                     .then(Commands.literal("loop")
                         .executes(context -> loopAction(context, DEFAULT_LOOP_PERIOD))
-                        .then(Commands.argument("period", IntegerArgumentType.integer(1, 72000))
-                            .executes(context -> loopAction(context, IntegerArgumentType.getInteger(context, "period")))))
-                    .then(Commands.argument("ticks", IntegerArgumentType.integer(0, 72000))
-                        .executes(context -> setAction(context, IntegerArgumentType.getInteger(context, "ticks")))))));
+                        .then(Commands.argument("period", IntegerArgument.integer(1, 72000))
+                            .executes(context -> loopAction(context, IntegerArgument.getInteger(context, "period")))))
+                    .then(Commands.argument("ticks", IntegerArgument.integer(0, 72000))
+                        .executes(context -> setAction(context, IntegerArgument.getInteger(context, "ticks")))))));
 
         root.then(Commands.literal("hunger")
             .then(Commands.argument("targets", EntityArgument.entities())
                 .executes(AncientCreatureCommand::queryHunger)
-                .then(Commands.argument("value", FloatArgumentType.floatArg(0.0F, SpeciesHungerProperties.MAX_HUNGER))
+                .then(Commands.argument("value", FloatArgument.floatArg(0.0F, SpeciesHungerProperties.MAX_HUNGER))
                     .executes(AncientCreatureCommand::setHunger))));
 
         root.then(Commands.literal("summon")
@@ -89,13 +92,13 @@ public final class AncientCreatureCommand {
                 .then(Commands.argument("pos", Vec3Argument.vec3())
                     .executes(context -> summon(context, Vec3Argument.getVec3(context, "pos"),
                         false, AncientCreatureEntity.DEFAULT_VARIANT))
-                    .then(Commands.argument("baby", BoolArgumentType.bool())
+                    .then(Commands.argument("baby", BooleanArgument.bool())
                         .executes(context -> summon(context, Vec3Argument.getVec3(context, "pos"),
-                            BoolArgumentType.getBool(context, "baby"), AncientCreatureEntity.DEFAULT_VARIANT))
-                        .then(Commands.argument("variant", StringArgumentType.word())
+                            BooleanArgument.getBool(context, "baby"), AncientCreatureEntity.DEFAULT_VARIANT))
+                        .then(Commands.argument("variant", StringArgument.word())
                             .executes(context -> summon(context, Vec3Argument.getVec3(context, "pos"),
-                                BoolArgumentType.getBool(context, "baby"),
-                                StringArgumentType.getString(context, "variant"))))))));
+                                BooleanArgument.getBool(context, "baby"),
+                                StringArgument.getString(context, "variant"))))))));
 
         dispatcher.register(root);
     }
@@ -132,7 +135,7 @@ public final class AncientCreatureCommand {
 
     private static int setAction(CommandContext<CommandSourceStack> context, int ticks) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        String name = StringArgumentType.getString(context, "action");
+        String name = StringArgument.getString(context, "action");
 
         AncientCreatureAction action = parseAction(name);
         if (action == null) {
@@ -188,7 +191,7 @@ public final class AncientCreatureCommand {
 
     private static int setHunger(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        float value = FloatArgumentType.getFloat(context, "value");
+        float value = FloatArgument.getFloat(context, "value");
 
         List<AncientCreatureEntity> creatures = creatures(context);
         if (creatures.isEmpty()) {
@@ -208,7 +211,7 @@ public final class AncientCreatureCommand {
 
     private static int loopAction(CommandContext<CommandSourceStack> context, int period) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
-        String name = StringArgumentType.getString(context, "action");
+        String name = StringArgument.getString(context, "action");
 
         AncientCreatureAction action = parseAction(name);
         if (action == null) {

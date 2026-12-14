@@ -3,7 +3,7 @@ package com.coolerpromc.ancientcreature.client.gui.screen;
 import com.coolerpromc.ancientcreature.Constants;
 import com.coolerpromc.ancientcreature.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -14,7 +14,7 @@ public final class UpgradePanel {
     }
 
     public static void draw(GuiGraphicsExtractor graphics, int leftPos, int topPos) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + MachineMenu.PANEL_X, topPos + MachineMenu.PANEL_Y, 0, 0,
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + MachineMenu.PANEL_X, topPos + MachineMenu.PANEL_Y, 0, 0,
             MachineMenu.PANEL_WIDTH, MachineMenu.PANEL_HEIGHT, 32, 64);
     }
 

@@ -3,7 +3,7 @@ package com.coolerpromc.ancientcreature.client.gui.screen;
 import com.coolerpromc.ancientcreature.Constants;
 import com.coolerpromc.ancientcreature.menu.custom.FossilIdentificationChamberMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,9 +17,9 @@ public class FossilIdentificationChamberScreen extends MachineScreen<FossilIdent
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 78, 0, this.imageWidth, this.imageHeight, 512, 512);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW, 24, 16, 0, 0, this.leftPos + 76, this.topPos + 34, this.menu.getProgressWidth(), 16);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 78, 0, this.imageWidth, this.imageHeight, 512, 512);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ARROW, 24, 16, 0, 0, this.leftPos + 76, this.topPos + 34, this.menu.getProgressWidth(), 16);
     }
 }

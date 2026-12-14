@@ -1,5 +1,7 @@
 package com.coolerpromc.ancientcreature.menu.custom;
 
+import net.minecraft.world.inventory.Slot;
+
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.block.entity.custom.FossilCleaningTableBlockEntity;
 import com.coolerpromc.ancientcreature.menu.MachineMenu;
@@ -34,8 +36,8 @@ public class FossilCleaningTableMenu extends MachineMenu {
         addSlot(new ContainerSlot(blockEntity.getBrushContainer(), 0, 17, 34));
         addSlot(new ContainerSlot(blockEntity.getFossilContainer(), 0, 44, 34));
         beginOutputs();
-        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 116, 34));
-        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 1, 134, 34));
+        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 0, 116, 34, Slot.Section.RESULT));
+        addSlot(new ContainerSlot(blockEntity.getOutputContainer(), 1, 134, 34, Slot.Section.RESULT));
         addUpgradeSlots(blockEntity.getUpgrades());
     }
 

@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public class BannerRenderer {
     public static int CURRENT_ROW = 0;
@@ -42,7 +42,7 @@ public class BannerRenderer {
                 graphics.fill(x - 1, y - 1, x + w + 1, y, 0xFF373737);
                 graphics.fill(x - 1, y + h, x + w + 1, y + h + 1, 0xFFFFFFFF);
             } else if (section instanceof SectionTextured textured) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, textured.texture(), x - 1, y, 0, 0, w + 2, h, w + 2, h);
+                graphics.blit(GuiPipeline.TEXTURED, textured.texture(), x - 1, y, 0, 0, w + 2, h, w + 2, h);
                 graphics.fill(x - 1, y - 1, x + w + 1, y, 0xFF373737);
                 graphics.fill(x - 1, y + h, x + w + 1, y + h + 1, 0xFFFFFFFF);
             }

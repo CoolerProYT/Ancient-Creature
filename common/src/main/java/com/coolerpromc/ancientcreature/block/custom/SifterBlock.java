@@ -84,7 +84,8 @@ public class SifterBlock extends Block {
 
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(CONTENT, material).setValue(STAGE, 0), Block.UPDATE_ALL);
-            level.playSound(null, pos, material.block().defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            material.block().defaultBlockState().getSounds(level).placeSound()
+                .ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
             itemStack.consume(1, player);
         }
         return InteractionResult.SUCCESS;
