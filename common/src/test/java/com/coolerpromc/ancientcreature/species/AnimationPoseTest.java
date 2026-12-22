@@ -5,6 +5,7 @@ import com.coolerpromc.ancientcreature.client.model.bedrock.BedrockGeometry;
 import com.coolerpromc.ancientcreature.client.model.bedrock.BedrockModelBaker;
 import com.coolerpromc.ancientcreature.client.model.bedrock.BakedBedrockModel;
 import com.coolerpromc.ancientcreature.molang.MolangContext;
+import com.coolerpromc.ancientcreature.molang.MolangVariables;
 import com.google.gson.JsonParser;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -109,7 +110,8 @@ class AnimationPoseTest {
     @ValueSource(strings = {"argentinosaurus", "arthropleura", "carnotaurus", "dilophosaurus", "dire_wolf",
         "dunkleosteus", "mosasaurus", "parasaurolophus", "plesiosaurus", "quetzalcoatlus", "smilodon",
         "spinosaurus", "stegosaurus", "velociraptor", "woolly_mammoth", "woolly_rhinoceros", "allosaurus",
-        "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus"})
+        "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus", "tyrannosaurus_rex",
+        "tyrannoraptor", "triceratops", "stegoceratops", "ankylosaurus", "brachiosaurus", "deinonychus", "megalodon", "pteranodon"})
     void revisedDeathClipsFinishBeforeVanillaRemovesTheEntity(String species) throws IOException {
         BedrockAnimation death = loadAnimations(species).get("animation." + species + ".death");
         assertTrue(death.length() <= 0.8F, "Leave four ticks for the final pose before vanilla removes the body at tick 20");
@@ -117,6 +119,39 @@ class AnimationPoseTest {
         Set<String> missing = new HashSet<>();
         death.apply(model, 0.8F, 1.0F, new MolangContext(), missing, new java.util.ArrayList<>());
         assertTrue(missing.isEmpty(), () -> species + ": " + missing);
+    }
+
+    @Test
+    void everyCreatureTurnsItsHeadTowardWhatItLooksAt() throws IOException {
+        MolangContext looking = new MolangContext(new MolangVariables(), (name, args) -> switch (name) {
+            case "head_y_rotation" -> 15.0;
+            case "head_x_rotation" -> 10.0;
+            default -> 0.0;
+        });
+        List<Path> files;
+        try (var listing = Files.list(Path.of("src/main/resources/assets/ancientcreature/ancientcreature/animations"))) {
+            files = listing.toList();
+        }
+        assertTrue(files.size() >= 31, "expected every shipped species, found " + files.size());
+        for (Path file : files) {
+            String species = file.getFileName().toString().replace(".animation.json", "");
+            BedrockAnimation look = loadAnimations(species).get("animation." + species + ".look_at");
+            assertTrue(look != null, () -> species + " has no look_at clip");
+            BakedBedrockModel model = BedrockModelBaker.bake(loadGeometry(species));
+            Set<String> missing = new HashSet<>();
+            look.apply(model, 0.0F, 1.0F, looking, missing, new java.util.ArrayList<>());
+            assertTrue(missing.isEmpty(), () -> species + ": " + missing);
+
+            float yaw = 0.0F;
+            float pitch = 0.0F;
+            for (String bone : look.bones().keySet()) {
+                yaw += find(model.root(), bone).yRot;
+                pitch += find(model.root(), bone).xRot;
+            }
+            // Same signs as a vanilla head: +yRot is its right, +xRot is down. Shares along the neck add up to the full turn.
+            assertEquals(Math.toRadians(15.0), yaw, 0.01, species + " look_at yaw");
+            assertEquals(Math.toRadians(10.0), pitch, 0.01, species + " look_at pitch");
+        }
     }
 
     @ParameterizedTest(name = "{0} mirrors the wings")

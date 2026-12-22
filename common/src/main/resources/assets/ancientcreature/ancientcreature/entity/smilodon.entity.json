@@ -28,6 +28,7 @@
         "death": "animation.smilodon.death",
         "roar": "animation.smilodon.roar",
         "sit": "animation.smilodon.sit",
+        "look_at": "animation.smilodon.look_at",
         "main": "controller.animation.smilodon.main"
       },
       "scripts": {

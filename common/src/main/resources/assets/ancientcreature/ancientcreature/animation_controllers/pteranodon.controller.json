@@ -2,8 +2,69 @@
   "format_version": "1.10.0",
   "animation_controllers": {
     "controller.animation.pteranodon.main": {
-      "initial_state": "fly",
+      "initial_state": "idle",
       "states": {
+        "idle": {
+          "animations": [
+            "idle",
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "hurt": "query.is_hurt"
+            },
+            {
+              "roar": "query.action == 'roar'"
+            },
+            {
+              "attack": "query.action == 'attack'"
+            },
+            {
+              "special": "query.action == 'graze' || query.action == 'eat'"
+            },
+            {
+              "fly": "!query.is_on_ground"
+            },
+            {
+              "sit": "query.is_sitting"
+            },
+            {
+              "walk": "query.is_moving"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "walk": {
+          "animations": [
+            "idle",
+            "walk",
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "hurt": "query.is_hurt"
+            },
+            {
+              "roar": "query.action == 'roar'"
+            },
+            {
+              "attack": "query.action == 'attack'"
+            },
+            {
+              "fly": "!query.is_on_ground"
+            },
+            {
+              "idle": "!query.is_moving"
+            }
+          ],
+          "blend_transition": 0.15
+        },
         "fly": {
           "animations": [
             "fly"
@@ -16,7 +77,10 @@
               "hurt": "query.is_hurt"
             },
             {
-              "screech": "query.action == 'roar' || query.action == 'attack'"
+              "roar": "query.action == 'roar'"
+            },
+            {
+              "attack": "query.action == 'attack'"
             },
             {
               "dive": "!query.is_on_ground && query.is_attacking && query.is_running"
@@ -31,7 +95,7 @@
               "glide": "query.is_running"
             }
           ],
-          "blend_transition": 0.2
+          "blend_transition": 0.25
         },
         "glide": {
           "animations": [
@@ -45,7 +109,10 @@
               "hurt": "query.is_hurt"
             },
             {
-              "screech": "query.action == 'roar' || query.action == 'attack'"
+              "roar": "query.action == 'roar'"
+            },
+            {
+              "attack": "query.action == 'attack'"
             },
             {
               "dive": "!query.is_on_ground && query.is_attacking && query.is_running"
@@ -83,56 +150,35 @@
               "fly": "!query.is_attacking"
             }
           ],
-          "blend_transition": 0.15
-        },
-        "idle": {
-          "animations": [
-            "idle"
-          ],
-          "transitions": [
-            {
-              "death": "query.is_dead"
-            },
-            {
-              "hurt": "query.is_hurt"
-            },
-            {
-              "screech": "query.action == 'roar' || query.action == 'attack'"
-            },
-            {
-              "fly": "!query.is_on_ground"
-            },
-            {
-              "walk": "query.is_moving"
-            }
-          ],
-          "blend_transition": 0.3
-        },
-        "walk": {
-          "animations": [
-            "idle",
-            "walk"
-          ],
-          "transitions": [
-            {
-              "death": "query.is_dead"
-            },
-            {
-              "hurt": "query.is_hurt"
-            },
-            {
-              "screech": "query.action == 'roar' || query.action == 'attack'"
-            },
-            {
-              "fly": "!query.is_on_ground"
-            },
-            {
-              "idle": "!query.is_moving"
-            }
-          ],
           "blend_transition": 0.2
         },
-        "screech": {
+        "attack": {
+          "animations": [
+            {
+              "idle": "query.is_on_ground"
+            },
+            {
+              "fly": "!query.is_on_ground"
+            },
+            "attack"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "fly": "query.action == 'none' && !query.is_on_ground"
+            },
+            {
+              "walk": "query.action == 'none' && query.is_moving"
+            },
+            {
+              "idle": "query.action == 'none'"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "roar": {
           "animations": [
             "screech"
           ],
@@ -141,7 +187,25 @@
               "death": "query.is_dead"
             },
             {
-              "hurt": "query.is_hurt"
+              "fly": "query.action == 'none' && !query.is_on_ground"
+            },
+            {
+              "walk": "query.action == 'none' && query.is_moving"
+            },
+            {
+              "idle": "query.action == 'none'"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "special": {
+          "animations": [
+            "idle",
+            "special"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
             },
             {
               "fly": "query.action == 'none' && !query.is_on_ground"
@@ -157,29 +221,58 @@
         },
         "hurt": {
           "animations": [
-            "fly"
+            {
+              "idle": "query.is_on_ground"
+            },
+            {
+              "fly": "!query.is_on_ground"
+            },
+            "hurt"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
-              "idle": "!query.is_hurt && query.is_on_ground && !query.is_moving"
+              "fly": "!query.is_hurt && !query.is_on_ground"
             },
             {
-              "walk": "!query.is_hurt && query.is_on_ground"
+              "walk": "!query.is_hurt && query.is_moving"
             },
             {
-              "fly": "!query.is_hurt"
+              "idle": "!query.is_hurt"
             }
           ],
-          "blend_transition": 0.05
+          "blend_transition": 0.12
+        },
+        "sit": {
+          "animations": [
+            "idle",
+            "sit",
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "hurt": "query.is_hurt"
+            },
+            {
+              "fly": "!query.is_on_ground"
+            },
+            {
+              "idle": "!query.is_sitting"
+            }
+          ],
+          "blend_transition": 0.4
         },
         "death": {
           "animations": [
             "death"
           ],
-          "blend_transition": 0.2
+          "transitions": [],
+          "blend_transition": 0.1
         }
       }
     }

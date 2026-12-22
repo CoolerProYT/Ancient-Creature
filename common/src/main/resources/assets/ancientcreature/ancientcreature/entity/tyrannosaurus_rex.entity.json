@@ -19,10 +19,16 @@
         "default": "geometry.tyrannosaurus_rex"
       },
       "animations": {
-        "walk": "animation.tyrannosaurus_rex.walk",
         "idle": "animation.tyrannosaurus_rex.idle",
-        "roar": "animation.tyrannosaurus_rex.roar",
+        "walk": "animation.tyrannosaurus_rex.walk",
+        "run": "animation.tyrannosaurus_rex.run",
         "bite": "animation.tyrannosaurus_rex.bite",
+        "special": "animation.tyrannosaurus_rex.special",
+        "hurt": "animation.tyrannosaurus_rex.hurt",
+        "death": "animation.tyrannosaurus_rex.death",
+        "roar": "animation.tyrannosaurus_rex.roar",
+        "sit": "animation.tyrannosaurus_rex.sit",
+        "look_at": "animation.tyrannosaurus_rex.look_at",
         "main": "controller.animation.tyrannosaurus_rex.main"
       },
       "scripts": {

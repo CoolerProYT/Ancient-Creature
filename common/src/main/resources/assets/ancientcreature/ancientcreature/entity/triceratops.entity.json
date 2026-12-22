@@ -21,9 +21,15 @@
       "animations": {
         "idle": "animation.triceratops.idle",
         "walk": "animation.triceratops.walk",
+        "run": "animation.triceratops.run",
         "charge": "animation.triceratops.charge",
+        "attack": "animation.triceratops.attack",
         "graze": "animation.triceratops.graze",
+        "hurt": "animation.triceratops.hurt",
+        "death": "animation.triceratops.death",
         "bellow": "animation.triceratops.bellow",
+        "sit": "animation.triceratops.sit",
+        "look_at": "animation.triceratops.look_at",
         "main": "controller.animation.triceratops.main"
       },
       "scripts": {

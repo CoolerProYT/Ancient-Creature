@@ -6,7 +6,8 @@
       "states": {
         "idle": {
           "animations": [
-            "idle"
+            "idle",
+            "look_at"
           ],
           "transitions": [
             {
@@ -38,7 +39,8 @@
         },
         "walk": {
           "animations": [
-            "walk"
+            "walk",
+            "look_at"
           ],
           "transitions": [
             {
@@ -122,6 +124,9 @@
         },
         "attack": {
           "animations": [
+            {
+              "fly": "!query.is_on_ground"
+            },
             "attack"
           ],
           "transitions": [
@@ -142,6 +147,9 @@
         },
         "roar": {
           "animations": [
+            {
+              "fly": "!query.is_on_ground"
+            },
             "roar"
           ],
           "transitions": [
@@ -182,6 +190,9 @@
         },
         "hurt": {
           "animations": [
+            {
+              "fly": "!query.is_on_ground"
+            },
             "hurt"
           ],
           "transitions": [
@@ -202,7 +213,8 @@
         },
         "sit": {
           "animations": [
-            "sit"
+            "sit",
+            "look_at"
           ],
           "transitions": [
             {

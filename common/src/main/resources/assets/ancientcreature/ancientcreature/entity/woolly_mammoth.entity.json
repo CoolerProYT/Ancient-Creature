@@ -28,6 +28,7 @@
         "death": "animation.woolly_mammoth.death",
         "roar": "animation.woolly_mammoth.roar",
         "sit": "animation.woolly_mammoth.sit",
+        "look_at": "animation.woolly_mammoth.look_at",
         "main": "controller.animation.woolly_mammoth.main"
       },
       "scripts": {
