@@ -29,6 +29,7 @@
         "death": "animation.quetzalcoatlus.death",
         "roar": "animation.quetzalcoatlus.roar",
         "sit": "animation.quetzalcoatlus.sit",
+        "look_at": "animation.quetzalcoatlus.look_at",
         "main": "controller.animation.quetzalcoatlus.main"
       },
       "scripts": {

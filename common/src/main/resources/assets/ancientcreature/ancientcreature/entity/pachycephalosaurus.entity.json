@@ -28,6 +28,7 @@
         "death": "animation.pachycephalosaurus.death",
         "roar": "animation.pachycephalosaurus.roar",
         "sit": "animation.pachycephalosaurus.sit",
+        "look_at": "animation.pachycephalosaurus.look_at",
         "main": "controller.animation.pachycephalosaurus.main"
       },
       "scripts": {

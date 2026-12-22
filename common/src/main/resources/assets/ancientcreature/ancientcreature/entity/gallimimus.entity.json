@@ -28,6 +28,7 @@
         "death": "animation.gallimimus.death",
         "roar": "animation.gallimimus.roar",
         "sit": "animation.gallimimus.sit",
+        "look_at": "animation.gallimimus.look_at",
         "main": "controller.animation.gallimimus.main"
       },
       "scripts": {

@@ -28,6 +28,7 @@
         "death": "animation.dire_wolf.death",
         "roar": "animation.dire_wolf.roar",
         "sit": "animation.dire_wolf.sit",
+        "look_at": "animation.dire_wolf.look_at",
         "main": "controller.animation.dire_wolf.main"
       },
       "scripts": {

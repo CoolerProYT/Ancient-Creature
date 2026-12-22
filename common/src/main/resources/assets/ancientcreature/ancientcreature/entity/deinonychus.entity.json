@@ -23,9 +23,12 @@
         "walk": "animation.deinonychus.walk",
         "run": "animation.deinonychus.run",
         "bite": "animation.deinonychus.bite",
-        "call": "animation.deinonychus.call",
+        "special": "animation.deinonychus.special",
         "hurt": "animation.deinonychus.hurt",
         "death": "animation.deinonychus.death",
+        "call": "animation.deinonychus.call",
+        "sit": "animation.deinonychus.sit",
+        "look_at": "animation.deinonychus.look_at",
         "main": "controller.animation.deinonychus.main"
       },
       "scripts": {

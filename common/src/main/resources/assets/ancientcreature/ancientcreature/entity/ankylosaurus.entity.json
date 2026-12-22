@@ -21,10 +21,14 @@
       "animations": {
         "idle": "animation.ankylosaurus.idle",
         "walk": "animation.ankylosaurus.walk",
-        "graze": "animation.ankylosaurus.graze",
+        "run": "animation.ankylosaurus.run",
         "tail_swing": "animation.ankylosaurus.tail_swing",
+        "graze": "animation.ankylosaurus.graze",
         "hurt": "animation.ankylosaurus.hurt",
         "death": "animation.ankylosaurus.death",
+        "roar": "animation.ankylosaurus.roar",
+        "sit": "animation.ankylosaurus.sit",
+        "look_at": "animation.ankylosaurus.look_at",
         "main": "controller.animation.ankylosaurus.main"
       },
       "scripts": {

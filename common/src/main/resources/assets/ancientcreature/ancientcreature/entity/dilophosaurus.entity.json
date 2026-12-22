@@ -28,6 +28,7 @@
         "death": "animation.dilophosaurus.death",
         "roar": "animation.dilophosaurus.roar",
         "sit": "animation.dilophosaurus.sit",
+        "look_at": "animation.dilophosaurus.look_at",
         "main": "controller.animation.dilophosaurus.main"
       },
       "scripts": {

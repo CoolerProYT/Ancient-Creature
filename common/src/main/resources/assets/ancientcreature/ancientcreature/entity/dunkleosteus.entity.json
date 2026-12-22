@@ -28,6 +28,7 @@
         "death": "animation.dunkleosteus.death",
         "roar": "animation.dunkleosteus.roar",
         "sit": "animation.dunkleosteus.sit",
+        "look_at": "animation.dunkleosteus.look_at",
         "main": "controller.animation.dunkleosteus.main"
       },
       "scripts": {

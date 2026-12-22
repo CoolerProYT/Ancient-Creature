@@ -28,6 +28,7 @@
         "death": "animation.therizinosaurus.death",
         "roar": "animation.therizinosaurus.roar",
         "sit": "animation.therizinosaurus.sit",
+        "look_at": "animation.therizinosaurus.look_at",
         "main": "controller.animation.therizinosaurus.main"
       },
       "scripts": {
