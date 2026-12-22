@@ -19,13 +19,18 @@
         "default": "geometry.pteranodon"
       },
       "animations": {
-        "fly": "animation.pteranodon.fly",
-        "glide": "animation.pteranodon.glide",
         "idle": "animation.pteranodon.idle",
         "walk": "animation.pteranodon.walk",
-        "dive": "animation.pteranodon.dive",
-        "screech": "animation.pteranodon.screech",
+        "fly": "animation.pteranodon.fly",
+        "glide": "animation.pteranodon.glide",
+        "attack": "animation.pteranodon.attack",
+        "special": "animation.pteranodon.special",
+        "hurt": "animation.pteranodon.hurt",
         "death": "animation.pteranodon.death",
+        "screech": "animation.pteranodon.screech",
+        "sit": "animation.pteranodon.sit",
+        "look_at": "animation.pteranodon.look_at",
+        "dive": "animation.pteranodon.dive",
         "main": "controller.animation.pteranodon.main"
       },
       "scripts": {

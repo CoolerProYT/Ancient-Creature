@@ -28,6 +28,7 @@
         "death": "animation.plesiosaurus.death",
         "roar": "animation.plesiosaurus.roar",
         "sit": "animation.plesiosaurus.sit",
+        "look_at": "animation.plesiosaurus.look_at",
         "main": "controller.animation.plesiosaurus.main"
       },
       "scripts": {

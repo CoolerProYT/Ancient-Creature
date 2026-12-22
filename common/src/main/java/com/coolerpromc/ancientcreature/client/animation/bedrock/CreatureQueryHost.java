@@ -7,7 +7,6 @@ import com.coolerpromc.ancientcreature.molang.MolangArgs;
 import com.coolerpromc.ancientcreature.molang.MolangQueryHost;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 
 public final class CreatureQueryHost implements MolangQueryHost, AnimationPlayer.AnimClock {
     private AncientCreatureEntity entity;
@@ -68,8 +67,9 @@ public final class CreatureQueryHost implements MolangQueryHost, AnimationPlayer
             case "modified_distance_moved", "limb_swing" -> s.walkAnimationPos;
             case "modified_move_speed", "limb_swing_amount" -> s.walkAnimationSpeed;
             case "ground_speed" -> {
-                Vec3 v = e.getDeltaMovement();
-                yield Math.sqrt(v.x * v.x + v.z * v.z) * 20.0;
+                // Distance really covered this tick: getDeltaMovement() already has ground friction applied, so it
+                // reads barely half of a walking mob's speed and synced walk cycles would slide.
+                yield Math.hypot(e.getX() - e.xo, e.getZ() - e.zo) * 20.0;
             }
             case "vertical_speed" -> e.getDeltaMovement().y * 20.0;
             case "walk_distance" -> e.moveDist;
