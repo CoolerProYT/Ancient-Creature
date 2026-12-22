@@ -28,6 +28,7 @@
         "death": "animation.velociraptor.death",
         "roar": "animation.velociraptor.roar",
         "sit": "animation.velociraptor.sit",
+        "look_at": "animation.velociraptor.look_at",
         "main": "controller.animation.velociraptor.main"
       },
       "scripts": {

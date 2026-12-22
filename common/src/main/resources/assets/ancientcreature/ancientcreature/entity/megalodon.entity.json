@@ -19,9 +19,16 @@
         "default": "geometry.megalodon"
       },
       "animations": {
-        "swim": "animation.megalodon.swim",
         "idle": "animation.megalodon.idle",
+        "swim": "animation.megalodon.swim",
+        "run": "animation.megalodon.run",
         "bite": "animation.megalodon.bite",
+        "special": "animation.megalodon.special",
+        "hurt": "animation.megalodon.hurt",
+        "death": "animation.megalodon.death",
+        "roar": "animation.megalodon.roar",
+        "sit": "animation.megalodon.sit",
+        "look_at": "animation.megalodon.look_at",
         "main": "controller.animation.megalodon.main"
       },
       "scripts": {

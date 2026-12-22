@@ -19,10 +19,16 @@
         "default": "geometry.tyrannoraptor"
       },
       "animations": {
-        "walk": "animation.tyrannoraptor.walk",
         "idle": "animation.tyrannoraptor.idle",
-        "roar": "animation.tyrannoraptor.roar",
+        "walk": "animation.tyrannoraptor.walk",
+        "run": "animation.tyrannoraptor.run",
         "bite": "animation.tyrannoraptor.bite",
+        "special": "animation.tyrannoraptor.special",
+        "hurt": "animation.tyrannoraptor.hurt",
+        "death": "animation.tyrannoraptor.death",
+        "roar": "animation.tyrannoraptor.roar",
+        "sit": "animation.tyrannoraptor.sit",
+        "look_at": "animation.tyrannoraptor.look_at",
         "main": "controller.animation.tyrannoraptor.main"
       },
       "scripts": {

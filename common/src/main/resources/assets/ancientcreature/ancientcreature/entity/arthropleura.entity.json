@@ -28,6 +28,7 @@
         "death": "animation.arthropleura.death",
         "roar": "animation.arthropleura.roar",
         "sit": "animation.arthropleura.sit",
+        "look_at": "animation.arthropleura.look_at",
         "main": "controller.animation.arthropleura.main"
       },
       "scripts": {

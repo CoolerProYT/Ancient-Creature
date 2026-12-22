@@ -1,26 +1,16 @@
-## 26.2.0.8
-- Fixed creature loot counts, cooking conditions and Looting bonuses using the correct 26.2 loot format.
-
-## 26.2.0.7
-- Fixed corrupted creature textures and geometry with Sodium 0.9.2, including when using Iris shaders.
-- Added six new dinosaurs, each with its own model, two skins, saddle and armor overlays, animations, original sounds, loot and fossils:
-  - Allosaurus: Jurassic apex predator with lacrimal horns and strong three-clawed arms (birch forests, windswept hills, meadows)
-  - Pachycephalosaurus: dome-headed herbivore that charges and headbutts threats (meadows, cherry groves, flower forests)
-  - Gallimimus: fast, skittish ostrich-like herd animal that flees players and predators; sneak to get close (deserts, savannas)
-  - Therizinosaurus: towering feathered herbivore with huge scythe claws that browses tree canopies (forests, bamboo jungles)
-  - Compsognathus: chicken-sized pack hunter of chickens and rabbits, too small to ride (jungles, beaches)
-  - Diplodocus: long, low sauropod with a whip tail that grazes and browses in herds (plains, savannas, meadows)
-- New `ancientcreature:flee` behavior component and `ancientcreature:skittish_herbivore` profile
-- Fleeing creatures use their run animation at close range and stop fleeing when the threat sneaks, becomes their owner, or is no longer alive.
-- New `"rideable": false` option in a species' `riding` block
-- Rebuilt the walk, run, swim and flight cycles of 16 creatures: real stance/swing gaits with knee and ankle flex, tail waves, head stabilisation, gallops for mammals, and cycles that keep pace with the creature's ground speed
-- Added resting poses when ordered to sit and fallen death poses to the 22 new or reanimated creatures
-- Revised death animations finish before Minecraft removes the body, so the final fallen pose is visible.
-- Quetzalcoatlus spreads its wings to fly and walks on all fours on the ground instead of flapping folded wings
-- Fixed the run animation of 16 creatures snapping mid-stride (its keyframes ran past the end of the clip)
-- Fixed 25 creature and machine sounds being stereo, which Minecraft plays at full volume regardless of distance
-- Tyrannosaurus Rex is now drawn 40% larger (it was no bigger than Carnotaurus) and is stronger: 160 health, 22 attack, 8 armor
-- Triceratops: 95 health, 14 attack, 6 armor, 1500-tick incubation (it was the weakest large herbivore)
-- Tyrannoraptor: 135 health, 19 attack, so the hybrid is no longer weaker than the T-rex it is made from
-- Dilophosaurus is drawn at a more accurate, smaller size
-- The Incubator now needs a Blaze Rod instead of Netherite Scrap, so reviving a first creature no longer requires Ancient Debris
+## 26.2.0.9
+- Creatures now turn their head and neck toward whatever they are looking at, including while walking, attacking and sitting
+- Rebuilt every walk and run so planted feet stay where they land instead of sliding; steps now follow the creature's real speed and size, babies included
+- Creatures switch to their run animation whenever they move fast, not only while sprinting
+- Tyrannosaurus Rex, Tyrannoraptor, Triceratops, Stegoceratops, Ankylosaurus, Brachiosaurus, Deinonychus, Megalodon and Pteranodon got the running, sitting, hurt, death and eating animations they were missing
+- Triceratops and Stegoceratops have a horn attack and a head-down charge
+- Ankylosaurus, Brachiosaurus, Deinonychus and Pteranodon now bend their knees and ankles
+- Legs keep moving while a creature attacks or is hurt, and slow attacks such as tail swings and stomps are no longer cut short
+- Four-legged creatures lie down properly when ordered to sit, and dead creatures rest on the ground instead of hovering
+- Swimming creatures no longer bend their heads sharply when eating
+- Remodeled Woolly Rhinoceros, Tyrannosaurus Rex, Triceratops, Stegoceratops, Smilodon, Brachiosaurus, Woolly Mammoth and Dire Wolf
+- Fixed hidden or stray eyes, misplaced teeth and floating spikes on several other creatures
+- Fixed overlapping surfaces that could flicker, such as the Spinosaurus sail and Quetzalcoatlus wings
+- Repainted all creature skins: less speckled, with brighter Woolly Mammoth, Woolly Rhinoceros, Tyrannosaurus Rex, Tyrannoraptor, Deinonychus and Arthropleura
+- Redrew all saddle and armor overlays to fit the new models
+- Resource packs that replace creature textures or models need updating, because the texture layouts changed

@@ -6,17 +6,30 @@
       "states": {
         "idle": {
           "animations": [
-            "idle"
+            "idle",
+            "look_at"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
+              "hurt": "query.is_hurt"
+            },
+            {
               "roar": "query.action == 'roar'"
             },
             {
-              "bite": "query.action == 'attack'"
+              "special": "query.action == 'graze' || query.action == 'eat'"
+            },
+            {
+              "attack": "query.action == 'attack'"
+            },
+            {
+              "sit": "query.is_sitting && !query.is_moving"
+            },
+            {
+              "run": "query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
             },
             {
               "walk": "query.is_moving"
@@ -26,17 +39,58 @@
         },
         "walk": {
           "animations": [
-            "walk"
+            "idle",
+            "walk",
+            "look_at"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
+              "hurt": "query.is_hurt"
+            },
+            {
               "roar": "query.action == 'roar'"
             },
             {
-              "bite": "query.action == 'attack'"
+              "special": "query.action == 'graze' || query.action == 'eat'"
+            },
+            {
+              "attack": "query.action == 'attack'"
+            },
+            {
+              "run": "query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
+            },
+            {
+              "idle": "!query.is_moving"
+            }
+          ],
+          "blend_transition": 0.18
+        },
+        "run": {
+          "animations": [
+            "run",
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "hurt": "query.is_hurt"
+            },
+            {
+              "roar": "query.action == 'roar'"
+            },
+            {
+              "special": "query.action == 'graze' || query.action == 'eat'"
+            },
+            {
+              "attack": "query.action == 'attack'"
+            },
+            {
+              "walk": "query.is_moving && !query.is_running && query.modified_move_speed < 0.42 * query.scale"
             },
             {
               "idle": "!query.is_moving"
@@ -44,45 +98,130 @@
           ],
           "blend_transition": 0.15
         },
+        "attack": {
+          "animations": [
+            "bite",
+            {
+              "walk": "math.clamp(query.modified_move_speed * 8, 0, 1)"
+            },
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
+            },
+            {
+              "walk": "query.action == 'none' && query.is_moving"
+            },
+            {
+              "idle": "query.action == 'none'"
+            }
+          ],
+          "blend_transition": 0.12
+        },
         "roar": {
           "animations": [
-            "roar"
+            "roar",
+            {
+              "look_at": "0.5"
+            }
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
-              "walk": "query.action != 'roar' && query.is_moving"
+              "hurt": "query.is_hurt"
             },
             {
-              "idle": "query.action != 'roar'"
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
+            },
+            {
+              "walk": "query.action == 'none' && query.is_moving"
+            },
+            {
+              "idle": "query.action == 'none'"
             }
           ],
-          "blend_transition": 0.15
+          "blend_transition": 0.12
         },
-        "bite": {
+        "special": {
           "animations": [
-            "bite"
+            "special"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
-              "walk": "query.action != 'attack' && query.is_moving"
+              "hurt": "query.is_hurt"
             },
             {
-              "idle": "query.action != 'attack'"
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
+            },
+            {
+              "walk": "query.action == 'none' && query.is_moving"
+            },
+            {
+              "idle": "query.action == 'none'"
             }
           ],
-          "blend_transition": 0.08
+          "blend_transition": 0.2
+        },
+        "hurt": {
+          "animations": [
+            "hurt",
+            {
+              "walk": "math.clamp(query.modified_move_speed * 8, 0, 1)"
+            },
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "run": "!query.is_hurt && query.is_moving && (query.is_running || query.modified_move_speed > 0.49 * query.scale)"
+            },
+            {
+              "walk": "!query.is_hurt && query.is_moving"
+            },
+            {
+              "idle": "!query.is_hurt"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "sit": {
+          "animations": [
+            "sit",
+            "look_at"
+          ],
+          "transitions": [
+            {
+              "death": "query.is_dead"
+            },
+            {
+              "hurt": "query.is_hurt"
+            },
+            {
+              "walk": "query.is_moving"
+            },
+            {
+              "idle": "!query.is_sitting"
+            }
+          ],
+          "blend_transition": 0.5
         },
         "death": {
           "animations": [
-            "idle"
+            "death"
           ],
-          "blend_transition": 0.2
+          "transitions": [],
+          "blend_transition": 0.1
         }
       }
     }

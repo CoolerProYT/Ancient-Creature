@@ -21,11 +21,14 @@
       "animations": {
         "idle": "animation.brachiosaurus.idle",
         "walk": "animation.brachiosaurus.walk",
-        "browse": "animation.brachiosaurus.browse",
+        "run": "animation.brachiosaurus.run",
         "tail_sweep": "animation.brachiosaurus.tail_sweep",
-        "call": "animation.brachiosaurus.call",
+        "browse": "animation.brachiosaurus.browse",
         "hurt": "animation.brachiosaurus.hurt",
         "death": "animation.brachiosaurus.death",
+        "call": "animation.brachiosaurus.call",
+        "sit": "animation.brachiosaurus.sit",
+        "look_at": "animation.brachiosaurus.look_at",
         "main": "controller.animation.brachiosaurus.main"
       },
       "scripts": {

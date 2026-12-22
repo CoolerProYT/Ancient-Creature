@@ -28,6 +28,7 @@
         "death": "animation.stegosaurus.death",
         "roar": "animation.stegosaurus.roar",
         "sit": "animation.stegosaurus.sit",
+        "look_at": "animation.stegosaurus.look_at",
         "main": "controller.animation.stegosaurus.main"
       },
       "scripts": {

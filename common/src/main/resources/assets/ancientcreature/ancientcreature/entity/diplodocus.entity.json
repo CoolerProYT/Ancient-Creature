@@ -28,6 +28,7 @@
         "death": "animation.diplodocus.death",
         "roar": "animation.diplodocus.roar",
         "sit": "animation.diplodocus.sit",
+        "look_at": "animation.diplodocus.look_at",
         "main": "controller.animation.diplodocus.main"
       },
       "scripts": {

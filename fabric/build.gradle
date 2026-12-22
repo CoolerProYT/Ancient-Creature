@@ -4,6 +4,14 @@ plugins {
     id "me.modmuss50.mod-publish-plugin"
 }
 
+// Loom only looks for LWJGL on Maven Central, but Mojang now ships its own patched builds (lwjgl-freetype x.y.z-mojang-*)
+// that exist only on its library server.
+afterEvaluate {
+    repositories.withType(MavenArtifactRepository).matching { it.name == 'MavenCentralLWJGL' }.each { repo ->
+        repo.url = 'https://libraries.minecraft.net/'
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"

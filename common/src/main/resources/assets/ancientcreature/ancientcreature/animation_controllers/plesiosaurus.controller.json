@@ -6,7 +6,8 @@
       "states": {
         "idle": {
           "animations": [
-            "idle"
+            "idle",
+            "look_at"
           ],
           "transitions": [
             {
@@ -28,7 +29,7 @@
               "sit": "query.is_sitting && !query.is_moving"
             },
             {
-              "run": "query.is_moving && query.is_running"
+              "run": "query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "walk": "query.is_moving"
@@ -39,7 +40,8 @@
         "walk": {
           "animations": [
             "idle",
-            "walk"
+            "walk",
+            "look_at"
           ],
           "transitions": [
             {
@@ -58,7 +60,7 @@
               "attack": "query.action == 'attack'"
             },
             {
-              "run": "query.is_moving && query.is_running"
+              "run": "query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "idle": "!query.is_moving"
@@ -68,7 +70,8 @@
         },
         "run": {
           "animations": [
-            "run"
+            "run",
+            "look_at"
           ],
           "transitions": [
             {
@@ -87,7 +90,7 @@
               "attack": "query.action == 'attack'"
             },
             {
-              "walk": "query.is_moving && !query.is_running"
+              "walk": "query.is_moving && !query.is_running && query.modified_move_speed < 0.41 * query.scale"
             },
             {
               "idle": "!query.is_moving"
@@ -97,14 +100,18 @@
         },
         "attack": {
           "animations": [
-            "attack"
+            "attack",
+            {
+              "walk": "math.clamp(query.modified_move_speed * 8, 0, 1)"
+            },
+            "look_at"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
-              "run": "query.action == 'none' && query.is_running"
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "walk": "query.action == 'none' && query.is_moving"
@@ -113,11 +120,14 @@
               "idle": "query.action == 'none'"
             }
           ],
-          "blend_transition": 0.06
+          "blend_transition": 0.12
         },
         "roar": {
           "animations": [
-            "roar"
+            "roar",
+            {
+              "look_at": "0.5"
+            }
           ],
           "transitions": [
             {
@@ -127,7 +137,7 @@
               "hurt": "query.is_hurt"
             },
             {
-              "run": "query.action == 'none' && query.is_moving && query.is_running"
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "walk": "query.action == 'none' && query.is_moving"
@@ -150,7 +160,7 @@
               "hurt": "query.is_hurt"
             },
             {
-              "run": "query.action == 'none' && query.is_moving && query.is_running"
+              "run": "query.action == 'none' && query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "walk": "query.action == 'none' && query.is_moving"
@@ -163,14 +173,18 @@
         },
         "hurt": {
           "animations": [
-            "hurt"
+            "hurt",
+            {
+              "walk": "math.clamp(query.modified_move_speed * 8, 0, 1)"
+            },
+            "look_at"
           ],
           "transitions": [
             {
               "death": "query.is_dead"
             },
             {
-              "run": "!query.is_hurt && query.is_running"
+              "run": "!query.is_hurt && query.is_moving && (query.is_running || query.modified_move_speed > 0.48 * query.scale)"
             },
             {
               "walk": "!query.is_hurt && query.is_moving"
@@ -179,11 +193,12 @@
               "idle": "!query.is_hurt"
             }
           ],
-          "blend_transition": 0.05
+          "blend_transition": 0.1
         },
         "sit": {
           "animations": [
-            "sit"
+            "sit",
+            "look_at"
           ],
           "transitions": [
             {

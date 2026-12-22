@@ -28,6 +28,7 @@
         "death": "animation.woolly_rhinoceros.death",
         "roar": "animation.woolly_rhinoceros.roar",
         "sit": "animation.woolly_rhinoceros.sit",
+        "look_at": "animation.woolly_rhinoceros.look_at",
         "main": "controller.animation.woolly_rhinoceros.main"
       },
       "scripts": {
