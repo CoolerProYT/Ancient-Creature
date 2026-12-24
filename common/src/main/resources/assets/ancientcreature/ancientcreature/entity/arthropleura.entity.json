@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/arthropleura_armor_iron",
         "armor_golden": "textures/entity/gear/arthropleura_armor_golden",
         "armor_diamond": "textures/entity/gear/arthropleura_armor_diamond",
-        "armor_netherite": "textures/entity/gear/arthropleura_armor_netherite"
+        "armor_netherite": "textures/entity/gear/arthropleura_armor_netherite",
+        "skeleton": "textures/entity/skeleton/arthropleura"
       },
       "geometry": {
-        "default": "geometry.arthropleura"
+        "default": "geometry.arthropleura",
+        "skeleton": "geometry.arthropleura.skeleton"
       },
       "animations": {
         "idle": "animation.arthropleura.idle",

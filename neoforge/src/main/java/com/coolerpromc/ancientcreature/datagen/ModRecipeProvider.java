@@ -289,6 +289,38 @@ public class ModRecipeProvider extends RecipeProvider {
             .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
             .save(output);
 
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.FEEDING_TROUGH.item())
+            .pattern("P P")
+            .pattern("PHP")
+            .pattern("SSS")
+            .define('P', Ingredient.of(this.items.getOrThrow(ItemTags.PLANKS)))
+            .define('H', Items.HAY_BLOCK)
+            .define('S', Ingredient.of(this.items.getOrThrow(ItemTags.SLABS)))
+            .unlockedBy(getHasName(Items.HAY_BLOCK), has(Items.HAY_BLOCK))
+            .unlockedBy(getHasName(ModItems.BABY_CREATURE_CAPSULE), has(ModItems.BABY_CREATURE_CAPSULE))
+            .save(output);
+
+        shaped(RecipeCategory.DECORATIONS, ModBlocks.FOSSIL_DISPLAY.item())
+            .pattern(" B ")
+            .pattern(" I ")
+            .pattern("SSS")
+            .define('B', Items.BONE_BLOCK)
+            .define('I', Items.IRON_INGOT)
+            .define('S', Items.POLISHED_ANDESITE)
+            .unlockedBy(getHasName(ModItems.FOSSIL_PART), has(ModItems.FOSSIL_PART))
+            .save(output);
+
+        shaped(RecipeCategory.TOOLS, ModItems.TRANSPORT_CAPSULE)
+            .pattern("IGI")
+            .pattern("AEA")
+            .pattern("IGI")
+            .define('I', Items.IRON_INGOT)
+            .define('G', Items.GLASS)
+            .define('A', Items.AMETHYST_SHARD)
+            .define('E', Items.ENDER_PEARL)
+            .unlockedBy(getHasName(ModItems.BABY_CREATURE_CAPSULE), has(ModItems.BABY_CREATURE_CAPSULE))
+            .save(output);
+
         shaped(RecipeCategory.TRANSPORTATION, ModItems.CREATURE_SADDLE)
             .pattern("HLH")
             .pattern("LIL")

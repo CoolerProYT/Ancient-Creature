@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:meganeura",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/meganeura",
+        "mottled": "textures/entity/meganeura_mottled",
+        "saddle": "textures/entity/gear/meganeura_saddle",
+        "armor_iron": "textures/entity/gear/meganeura_armor_iron",
+        "armor_golden": "textures/entity/gear/meganeura_armor_golden",
+        "armor_diamond": "textures/entity/gear/meganeura_armor_diamond",
+        "armor_netherite": "textures/entity/gear/meganeura_armor_netherite",
+        "skeleton": "textures/entity/skeleton/meganeura"
+      },
+      "geometry": {
+        "default": "geometry.meganeura",
+        "skeleton": "geometry.meganeura.skeleton"
+      },
+      "animations": {
+        "idle": "animation.meganeura.idle",
+        "walk": "animation.meganeura.walk",
+        "fly": "animation.meganeura.fly",
+        "glide": "animation.meganeura.glide",
+        "attack": "animation.meganeura.attack",
+        "special": "animation.meganeura.special",
+        "hurt": "animation.meganeura.hurt",
+        "death": "animation.meganeura.death",
+        "roar": "animation.meganeura.roar",
+        "sit": "animation.meganeura.sit",
+        "look_at": "animation.meganeura.look_at",
+        "main": "controller.animation.meganeura.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.meganeura"
+      ]
+    }
+  }
+}

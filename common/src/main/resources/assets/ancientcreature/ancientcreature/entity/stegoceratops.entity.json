@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/stegoceratops_armor_iron",
         "armor_golden": "textures/entity/gear/stegoceratops_armor_golden",
         "armor_diamond": "textures/entity/gear/stegoceratops_armor_diamond",
-        "armor_netherite": "textures/entity/gear/stegoceratops_armor_netherite"
+        "armor_netherite": "textures/entity/gear/stegoceratops_armor_netherite",
+        "skeleton": "textures/entity/skeleton/stegoceratops"
       },
       "geometry": {
-        "default": "geometry.stegoceratops"
+        "default": "geometry.stegoceratops",
+        "skeleton": "geometry.stegoceratops.skeleton"
       },
       "animations": {
         "idle": "animation.stegoceratops.idle",

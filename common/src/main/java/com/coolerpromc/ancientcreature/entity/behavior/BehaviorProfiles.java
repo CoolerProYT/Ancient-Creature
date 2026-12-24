@@ -127,6 +127,17 @@ public final class BehaviorProfiles {
         component(new AquaticPredatorBehavior(10, true, true, true, true, true))
     ));
 
+    public static final Identifier AQUATIC_PASSIVE = register("aquatic_passive", List.of(
+        component(FindWaterBehavior.INSTANCE),
+        component(new PanicBehavior(1.5)),
+        component(new BreedBehavior(1.0)),
+        component(new TemptBehavior(1.15, false)),
+        component(new FollowParentBehavior(1.1)),
+        component(new SwimmingBehavior(1.0, 30)),
+        component(new LookAtPlayerBehavior(10.0F, 0.02F)),
+        component(RandomLookBehavior.INSTANCE)
+    ));
+
     public static final Identifier FLYING_PASSIVE = register("flying_passive", List.of(
         component(new PanicBehavior(1.4)),
         component(new BreedBehavior(1.0)),

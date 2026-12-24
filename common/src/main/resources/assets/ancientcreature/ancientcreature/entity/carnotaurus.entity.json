@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/carnotaurus_armor_iron",
         "armor_golden": "textures/entity/gear/carnotaurus_armor_golden",
         "armor_diamond": "textures/entity/gear/carnotaurus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/carnotaurus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/carnotaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/carnotaurus"
       },
       "geometry": {
-        "default": "geometry.carnotaurus"
+        "default": "geometry.carnotaurus",
+        "skeleton": "geometry.carnotaurus.skeleton"
       },
       "animations": {
         "idle": "animation.carnotaurus.idle",

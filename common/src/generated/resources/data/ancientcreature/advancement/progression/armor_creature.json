@@ -1,0 +1,25 @@
+{
+  "parent": "ancientcreature:progression/ride_creature",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.armor_creature.description"
+    },
+    "icon": {
+      "id": "ancientcreature:iron_creature_armor"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.armor_creature.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

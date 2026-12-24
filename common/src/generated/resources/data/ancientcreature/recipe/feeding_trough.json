@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": "minecraft:hay_block",
+    "P": "#minecraft:planks",
+    "S": "#minecraft:slabs"
+  },
+  "pattern": [
+    "P P",
+    "PHP",
+    "SSS"
+  ],
+  "result": {
+    "id": "ancientcreature:feeding_trough"
+  }
+}

@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/argentinosaurus_armor_iron",
         "armor_golden": "textures/entity/gear/argentinosaurus_armor_golden",
         "armor_diamond": "textures/entity/gear/argentinosaurus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/argentinosaurus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/argentinosaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/argentinosaurus"
       },
       "geometry": {
-        "default": "geometry.argentinosaurus"
+        "default": "geometry.argentinosaurus",
+        "skeleton": "geometry.argentinosaurus.skeleton"
       },
       "animations": {
         "idle": "animation.argentinosaurus.idle",

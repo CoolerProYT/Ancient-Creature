@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/pteranodon_armor_iron",
         "armor_golden": "textures/entity/gear/pteranodon_armor_golden",
         "armor_diamond": "textures/entity/gear/pteranodon_armor_diamond",
-        "armor_netherite": "textures/entity/gear/pteranodon_armor_netherite"
+        "armor_netherite": "textures/entity/gear/pteranodon_armor_netherite",
+        "skeleton": "textures/entity/skeleton/pteranodon"
       },
       "geometry": {
-        "default": "geometry.pteranodon"
+        "default": "geometry.pteranodon",
+        "skeleton": "geometry.pteranodon.skeleton"
       },
       "animations": {
         "idle": "animation.pteranodon.idle",

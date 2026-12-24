@@ -1,0 +1,32 @@
+{
+  "parent": "ancientcreature:progression/revive_creature",
+  "criteria": {
+    "obtain_feeding_trough": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancientcreature:feeding_trough"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.craft_feeding_trough.description"
+    },
+    "icon": {
+      "id": "ancientcreature:feeding_trough"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.craft_feeding_trough.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtain_feeding_trough"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

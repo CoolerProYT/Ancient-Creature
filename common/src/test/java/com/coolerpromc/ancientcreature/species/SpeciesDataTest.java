@@ -1,5 +1,6 @@
 package com.coolerpromc.ancientcreature.species;
 
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.api.AncientCreatureApi;
 import com.coolerpromc.ancientcreature.entity.Species;
 import com.coolerpromc.ancientcreature.entity.behavior.BehaviorProfiles;
@@ -159,6 +160,31 @@ class SpeciesDataTest {
     }
 
     @Test
+    void theReviveEverySpeciesAdvancementCoversEveryShippedSpecies() throws IOException {
+        try (var files = Files.list(RESOURCES.resolve("data/ancientcreature/ancientcreature/species"))) {
+            List<String> shipped = files.map(f -> f.getFileName().toString().replace(".json", "")).sorted().toList();
+            assertEquals(shipped, CreatureMilestones.SHIPPED_SPECIES.stream().sorted().toList(),
+                "CreatureMilestones.SHIPPED_SPECIES must list exactly the species files");
+        }
+    }
+
+    @Test
+    void peacefulSeaAndSkySpeciesBreedAndNeverHunt() throws IOException {
+        for (String name : List.of("ichthyosaurus", "archelon", "meganeura")) {
+            SpeciesDefinition species = parse(SpeciesDefinition.CODEC, RESOURCES.resolve("data/ancientcreature/ancientcreature/species/" + name + ".json"));
+            assertTrue(species.resolvedBehaviors().stream().anyMatch(c -> c.config().type() == CreatureBehaviorRegistry.BREED), name + " must breed");
+            assertFalse(species.diet().isEmpty(), name + " needs a diet to breed");
+            assertTrue(species.resolvedBehaviors().stream().noneMatch(c -> c.config().type() == CreatureBehaviorRegistry.HUNT_ANIMALS
+                || c.config().type() == CreatureBehaviorRegistry.AQUATIC_PREDATOR || c.config().type() == CreatureBehaviorRegistry.MELEE_ATTACK
+                || c.config().type() == CreatureBehaviorRegistry.TERRITORIAL), name + " must be peaceful");
+        }
+        for (String name : List.of("dodo", "meganeura")) {
+            assertFalse(parse(SpeciesDefinition.CODEC, RESOURCES.resolve("data/ancientcreature/ancientcreature/species/" + name + ".json"))
+                .riding().rideable(), name + " is too small to ride");
+        }
+    }
+
+    @Test
     void careNeedsAreReadAndValidated() throws IOException {
         SpeciesDefinition mammoth = parse(SpeciesDefinition.CODEC, RESOURCES.resolve("data/ancientcreature/ancientcreature/species/woolly_mammoth.json"));
         assertEquals(SpeciesCareProperties.Climate.COLD, mammoth.care().climate());
@@ -300,7 +326,7 @@ class SpeciesDataTest {
     void hungerDefaultsAreAppliedToEverySpecies() throws IOException {
         for (String name : new String[]{"triceratops", "tyrannosaurus_rex", "megalodon", "pteranodon", "ankylosaurus", "deinonychus", "brachiosaurus",
             "stegosaurus", "parasaurolophus", "spinosaurus", "carnotaurus", "velociraptor", "dilophosaurus", "argentinosaurus", "quetzalcoatlus",
-            "mosasaurus", "plesiosaurus", "dunkleosteus", "smilodon", "woolly_mammoth", "woolly_rhinoceros", "dire_wolf", "arthropleura","allosaurus", "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus"}) {
+            "mosasaurus", "plesiosaurus", "dunkleosteus", "smilodon", "woolly_mammoth", "woolly_rhinoceros", "dire_wolf", "arthropleura","allosaurus", "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus", "ichthyosaurus", "archelon", "meganeura", "dodo", "megaloceros", "megatherium", "cave_bear", "spinotaurus"}) {
             SpeciesDefinition definition = parse(SpeciesDefinition.CODEC,
                 RESOURCES.resolve("data/ancientcreature/ancientcreature/species/" + name + ".json"));
             SpeciesHungerProperties hunger = definition.hunger();

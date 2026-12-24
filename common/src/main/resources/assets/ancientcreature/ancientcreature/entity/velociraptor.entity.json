@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/velociraptor_armor_iron",
         "armor_golden": "textures/entity/gear/velociraptor_armor_golden",
         "armor_diamond": "textures/entity/gear/velociraptor_armor_diamond",
-        "armor_netherite": "textures/entity/gear/velociraptor_armor_netherite"
+        "armor_netherite": "textures/entity/gear/velociraptor_armor_netherite",
+        "skeleton": "textures/entity/skeleton/velociraptor"
       },
       "geometry": {
-        "default": "geometry.velociraptor"
+        "default": "geometry.velociraptor",
+        "skeleton": "geometry.velociraptor.skeleton"
       },
       "animations": {
         "idle": "animation.velociraptor.idle",

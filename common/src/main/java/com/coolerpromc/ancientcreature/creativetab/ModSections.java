@@ -45,11 +45,14 @@ public class ModSections {
             ModBlocks.INCUBATOR.toStack(),
             ModBlocks.REINFORCED_FENCE.toStack(),
             ModBlocks.REINFORCED_FENCE_GATE.toStack(),
-            ModBlocks.ELECTRIC_FENCE.toStack()
+            ModBlocks.ELECTRIC_FENCE.toStack(),
+            ModBlocks.FEEDING_TROUGH.toStack(),
+            ModBlocks.FOSSIL_DISPLAY.toStack()
         );
         List<ItemStack> misc = List.of(
             ModItems.FIELD_GUIDE.toStack(),
             ModItems.HORN_WHISTLE.toStack(),
+            ModItems.TRANSPORT_CAPSULE.toStack(),
             ModItems.CREATURE_SADDLE.toStack(),
             ModItems.IRON_CREATURE_ARMOR.toStack(),
             ModItems.GOLDEN_CREATURE_ARMOR.toStack(),

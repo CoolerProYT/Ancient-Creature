@@ -179,6 +179,23 @@ class ShippedAppearanceTest {
         }
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("species")
+    void everySpeciesHasASkeletonWithEverySection(String species) {
+        BedrockClientEntity entity = ENTITIES.get(Identifier.fromNamespaceAndPath("ancientcreature", species));
+        assertTrue(entity.textures().containsKey("skeleton"), species + " has no skeleton texture");
+        String id = entity.geometry().get("skeleton");
+        assertNotNull(id, species + " has no skeleton geometry");
+        BedrockGeometry skeleton = GEOMETRY.get(id.toLowerCase(Locale.ROOT));
+        assertNotNull(skeleton, species + " skeleton geometry " + id + " is not loaded");
+        Set<String> bones = new HashSet<>();
+        skeleton.bones().stream().filter(b -> !b.cubes().isEmpty()).forEach(b -> bones.add(b.name().toLowerCase(Locale.ROOT)));
+        assertTrue(bones.contains("head") || bones.contains("jaw"), species + " skeleton has no skull");
+        if (!Set.of("arthropleura", "meganeura").contains(species)) {
+            assertTrue(bones.stream().anyMatch(b -> b.endsWith("_ribs")), species + " skeleton has no rib cage");
+        }
+    }
+
     private static List<String> layers(BedrockRenderController rc, int variant, int armorTier, int saddled) {
         MolangContext ctx = new MolangContext(new com.coolerpromc.ancientcreature.molang.MolangVariables(), (name, args) -> switch (name) {
             case "variant" -> variant;

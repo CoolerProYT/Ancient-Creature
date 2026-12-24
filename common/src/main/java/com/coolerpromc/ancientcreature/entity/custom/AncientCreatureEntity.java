@@ -1,6 +1,7 @@
 package com.coolerpromc.ancientcreature.entity.custom;
 
 import com.coolerpromc.ancientcreature.Constants;
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.config.ModCommonConfig;
 import com.coolerpromc.ancientcreature.data.component.custom.CreatureGenome;
 import com.coolerpromc.ancientcreature.entity.ModEntities;
@@ -9,10 +10,13 @@ import com.coolerpromc.ancientcreature.entity.behavior.CreatureBehaviorComponent
 import com.coolerpromc.ancientcreature.entity.behavior.CreatureBehaviorConfig;
 import com.coolerpromc.ancientcreature.entity.comfort.ComfortTracker;
 import com.coolerpromc.ancientcreature.entity.goal.CommandGoals;
+import com.coolerpromc.ancientcreature.entity.goal.EatFromTroughGoal;
 import com.coolerpromc.ancientcreature.entity.goal.RampageGoal;
 import com.coolerpromc.ancientcreature.entity.riding.MountAbilities;
 import com.coolerpromc.ancientcreature.item.custom.CreatureArmorItem;
 import com.coolerpromc.ancientcreature.item.custom.CreatureSaddleItem;
+import com.coolerpromc.ancientcreature.item.custom.HornWhistleItem;
+import com.coolerpromc.ancientcreature.item.custom.TransportCapsuleItem;
 import net.minecraft.sounds.SoundEvents;
 import com.coolerpromc.ancientcreature.species.*;
 import com.mojang.serialization.Codec;
@@ -357,6 +361,9 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
         float target = Math.max(0.0F, Math.min(100.0F, result.target() + temperament));
         this.setComfort(ComfortTracker.drift(this.getComfort(), target));
         this.entityData.set(DATA_COMFORT_REASON, (byte) result.reason().ordinal());
+        if (this.getComfort() >= CONTENT_COMFORT && !this.isBaby() && this.getOwner() instanceof Player owner) {
+            CreatureMilestones.award(owner, CreatureMilestones.CONTENT);
+        }
         if (this.getComfort() >= CONTENT_COMFORT && this.getHealth() < this.getMaxHealth() && !this.hungerProperties().isHungryAt(this.getHunger())) {
             this.heal(1.0F);
         }
@@ -690,6 +697,9 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
         this.goalSelector.addGoal(1, new CommandGoals.Stay(this));
         this.goalSelector.addGoal(4, new CommandGoals.FollowOwner(this, travel));
         this.goalSelector.addGoal(5, new CommandGoals.ReturnHome(this, 1.0));
+        if (!definition.diet().isEmpty()) {
+            this.goalSelector.addGoal(4, new EatFromTroughGoal(this));
+        }
         this.targetSelector.addGoal(1, new CommandGoals.DefendOwner(this));
         if (this.speciesCategory() == SpeciesEntityCategory.LAND) {
             this.goalSelector.addGoal(3, new RampageGoal(this));
@@ -961,6 +971,9 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof HornWhistleItem || held.getItem() instanceof TransportCapsuleItem) {
+            return InteractionResult.PASS;
+        }
         boolean wasFood = this.isFood(held);
 
         InteractionResult result = super.mobInteract(player, hand);
@@ -983,7 +996,12 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
             && this.isRideableSpecies()) {
             if (this.canBeRiddenBy(player)) {
                 if (!this.level().isClientSide()) {
-                    player.startRiding(this);
+                    if (player.startRiding(this)) {
+                        CreatureMilestones.award(player, CreatureMilestones.RIDE);
+                        if (this.speciesCategory() != SpeciesEntityCategory.LAND) {
+                            CreatureMilestones.award(player, this.speciesCategory().isFlying() ? CreatureMilestones.RIDE_FLYING : CreatureMilestones.RIDE_AQUATIC);
+                        }
+                    }
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -1070,6 +1088,7 @@ public class AncientCreatureEntity extends OwnedAncientCreature {
             if (!this.level().isClientSide()) {
                 this.setCreatureArmor(held);
                 held.consume(1, player);
+                CreatureMilestones.award(player, CreatureMilestones.ARMOR);
                 this.level().playSound(null, this, SoundEvents.HORSE_ARMOR.value(), this.getSoundSource(), 1.0F, 0.8F);
             }
             return InteractionResult.SUCCESS;

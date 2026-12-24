@@ -1,10 +1,13 @@
 package com.coolerpromc.ancientcreature.entity.custom;
 
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.block.entity.custom.EggBlockEntity;
 import com.coolerpromc.ancientcreature.entity.Species;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntityType;
@@ -18,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 public abstract class OwnedAncientCreature extends Animal implements OwnableAncientCreature {
     private static final String OWNER_TAG = "AncientCreatureOwner";
+    private static final int MAX_EGG_DROP = 96;
     private @Nullable EntityReference<LivingEntity> ownerReference;
 
     protected OwnedAncientCreature(EntityType<? extends Animal> type, Level level) {
@@ -79,18 +83,33 @@ public abstract class OwnedAncientCreature extends Animal implements OwnableAnci
         return null;
     }
 
+    private BlockPos eggPosition(ServerLevel level) {
+        BlockPos start = this.getOnPos().above();
+        BlockPos.MutableBlockPos pos = start.mutable();
+        for (int depth = 0; depth < MAX_EGG_DROP && pos.getY() > level.getMinY(); depth++) {
+            BlockPos below = pos.below();
+            if (!level.getBlockState(below).canBeReplaced()) {
+                return pos.immutable();
+            }
+            pos.move(Direction.DOWN);
+        }
+        return start;
+    }
+
     public void spawnChildFromBreeding(ServerLevel level, Animal partner) {
         AgeableMob offspring = this.getBreedOffspring(level, partner);
         if (offspring != null) {
             offspring.setBaby(true);
             offspring.snapTo(this.getX(), this.getY(), this.getZ(), 0.0F, 0.0F);
+            ServerPlayer breeder = this.getLoveCause() != null ? this.getLoveCause() : partner.getLoveCause();
             this.finalizeSpawnChildFromBreeding(level, partner, offspring);
             Species species = offspring instanceof OwnedAncientCreature creature ? creature.speciesForBreedingEgg() : null;
 
             if (species == null) return;
 
             BlockState state = ModBlocks.EGG.defaultBlockState();
-            BlockPos pos = this.getOnPos().above();
+            CreatureMilestones.award(breeder, CreatureMilestones.BREED);
+            BlockPos pos = this.eggPosition(level);
             level.setBlockAndUpdate(pos, state);
             if (level.getBlockEntity(pos) instanceof EggBlockEntity blockEntity){
                 blockEntity.setSpecies(species);

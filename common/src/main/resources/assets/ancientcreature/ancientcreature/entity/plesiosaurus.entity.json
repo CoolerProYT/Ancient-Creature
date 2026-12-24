@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/plesiosaurus_armor_iron",
         "armor_golden": "textures/entity/gear/plesiosaurus_armor_golden",
         "armor_diamond": "textures/entity/gear/plesiosaurus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/plesiosaurus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/plesiosaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/plesiosaurus"
       },
       "geometry": {
-        "default": "geometry.plesiosaurus"
+        "default": "geometry.plesiosaurus",
+        "skeleton": "geometry.plesiosaurus.skeleton"
       },
       "animations": {
         "idle": "animation.plesiosaurus.idle",

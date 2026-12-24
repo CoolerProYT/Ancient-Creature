@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bone_block",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:polished_andesite"
+  },
+  "pattern": [
+    " B ",
+    " I ",
+    "SSS"
+  ],
+  "result": {
+    "id": "ancientcreature:fossil_display"
+  }
+}
