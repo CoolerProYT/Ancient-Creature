@@ -53,6 +53,8 @@ public class ModBlockLootSubProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.REINFORCED_FENCE.getBlock());
         this.dropSelf(ModBlocks.REINFORCED_FENCE_GATE.getBlock());
         this.dropSelf(ModBlocks.ELECTRIC_FENCE.getBlock());
+        this.dropSelf(ModBlocks.FEEDING_TROUGH.getBlock());
+        this.dropSelf(ModBlocks.FOSSIL_DISPLAY.getBlock());
     }
 
     private LootTable.Builder createFossilDrop(Block block, List<ResourceKey<FossilPart>> parts, List<Species> species, float bonus) {

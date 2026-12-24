@@ -92,6 +92,7 @@ public class AncientCreatureClient {
         registerBlockEntityRenderer(ModBlockEntities.GENOME_SEQUENCER.get(), GenomeSequencerBlockEntityRenderer::new);
         registerBlockEntityRenderer(ModBlockEntities.EMBRYOGENESIS_CHAMBER.get(), EmbryogenesisChamberBlockEntityRenderer::new);
         registerBlockEntityRenderer(ModBlockEntities.INCUBATOR.get(), IncubatorBlockEntityRenderer::new);
+        registerBlockEntityRenderer(ModBlockEntities.FOSSIL_DISPLAY.get(), FossilDisplayBlockEntityRenderer::new);
     }
 
     public static void initModelLayer(){

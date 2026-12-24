@@ -27,6 +27,28 @@ The **Horn Whistle** gives orders to creatures you own. A Prehistoric Horn and a
 
 The whistle only works on creatures you own. With Jade installed, look at a creature to see its current order.
 
+## Feeding trough
+
+<RecipeCard id="feeding_trough" />
+
+A creature that could eat goes to the nearest **Feeding Trough** within 24 blocks that holds something in its [diet](./creatures), and eats until it is full. It ignores everything else in there, so one trough can serve a mixed pen.
+
+- Right-click with food to fill it, or open it with anything else. Hoppers and pipes can fill it too, and only food that some creature eats goes in that way.
+- Creatures start eating before they are hungry enough to hunt, so a stocked trough keeps predators away from your other animals.
+- Swimming creatures only use a trough that stands in water.
+- Only creatures told to **Roam** use it. Following and staying creatures don't.
+- A comparator reads how full it is.
+
+`FeedingTrough.range` in the [config](./compat#config) sets the distance.
+
+## Transport capsule
+
+<RecipeCard id="transport_capsule" />
+
+Use an empty **Transport Capsule** on a creature you own to pick it up, then use it on a block to let it out. The creature keeps everything: age, genome, skin, health, hunger, comfort, saddle, armor, name and orders. A creature told to **Roam** makes the new place its home. The capsule can be used again.
+
+It won't pick up a creature that someone is riding, and it won't open where the creature doesn't fit or where the [population limit](#population-limit) is reached. Nothing changes while the creature is inside: it doesn't grow or get hungry.
+
 ## Comfort
 
 Every adult has a **comfort** level from 0 to 100. A few times a minute it looks at its situation and comfort drifts towards a target, so one bad moment won't swing it but a lasting problem always shows. With Jade installed, look at a creature to see its comfort and its biggest problem.

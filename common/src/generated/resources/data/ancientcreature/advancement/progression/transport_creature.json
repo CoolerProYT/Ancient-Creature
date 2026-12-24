@@ -1,0 +1,25 @@
+{
+  "parent": "ancientcreature:progression/revive_creature",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.transport_creature.description"
+    },
+    "icon": {
+      "id": "ancientcreature:transport_capsule"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.transport_creature.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/tyrannosaurus_rex_armor_iron",
         "armor_golden": "textures/entity/gear/tyrannosaurus_rex_armor_golden",
         "armor_diamond": "textures/entity/gear/tyrannosaurus_rex_armor_diamond",
-        "armor_netherite": "textures/entity/gear/tyrannosaurus_rex_armor_netherite"
+        "armor_netherite": "textures/entity/gear/tyrannosaurus_rex_armor_netherite",
+        "skeleton": "textures/entity/skeleton/tyrannosaurus_rex"
       },
       "geometry": {
-        "default": "geometry.tyrannosaurus_rex"
+        "default": "geometry.tyrannosaurus_rex",
+        "skeleton": "geometry.tyrannosaurus_rex.skeleton"
       },
       "animations": {
         "idle": "animation.tyrannosaurus_rex.idle",

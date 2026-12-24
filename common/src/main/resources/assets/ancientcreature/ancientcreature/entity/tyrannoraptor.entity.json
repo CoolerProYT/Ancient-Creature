@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/tyrannoraptor_armor_iron",
         "armor_golden": "textures/entity/gear/tyrannoraptor_armor_golden",
         "armor_diamond": "textures/entity/gear/tyrannoraptor_armor_diamond",
-        "armor_netherite": "textures/entity/gear/tyrannoraptor_armor_netherite"
+        "armor_netherite": "textures/entity/gear/tyrannoraptor_armor_netherite",
+        "skeleton": "textures/entity/skeleton/tyrannoraptor"
       },
       "geometry": {
-        "default": "geometry.tyrannoraptor"
+        "default": "geometry.tyrannoraptor",
+        "skeleton": "geometry.tyrannoraptor.skeleton"
       },
       "animations": {
         "idle": "animation.tyrannoraptor.idle",

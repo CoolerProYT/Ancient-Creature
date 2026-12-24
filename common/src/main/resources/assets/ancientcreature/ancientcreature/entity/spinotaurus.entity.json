@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:spinotaurus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/spinotaurus",
+        "mottled": "textures/entity/spinotaurus_mottled",
+        "saddle": "textures/entity/gear/spinotaurus_saddle",
+        "armor_iron": "textures/entity/gear/spinotaurus_armor_iron",
+        "armor_golden": "textures/entity/gear/spinotaurus_armor_golden",
+        "armor_diamond": "textures/entity/gear/spinotaurus_armor_diamond",
+        "armor_netherite": "textures/entity/gear/spinotaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/spinotaurus"
+      },
+      "geometry": {
+        "default": "geometry.spinotaurus",
+        "skeleton": "geometry.spinotaurus.skeleton"
+      },
+      "animations": {
+        "idle": "animation.spinotaurus.idle",
+        "walk": "animation.spinotaurus.walk",
+        "run": "animation.spinotaurus.run",
+        "attack": "animation.spinotaurus.attack",
+        "special": "animation.spinotaurus.special",
+        "hurt": "animation.spinotaurus.hurt",
+        "death": "animation.spinotaurus.death",
+        "roar": "animation.spinotaurus.roar",
+        "sit": "animation.spinotaurus.sit",
+        "look_at": "animation.spinotaurus.look_at",
+        "main": "controller.animation.spinotaurus.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.spinotaurus"
+      ]
+    }
+  }
+}

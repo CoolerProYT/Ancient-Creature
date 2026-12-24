@@ -1,5 +1,6 @@
 package com.coolerpromc.ancientcreature.item.custom;
 
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.data.component.ModDataComponents;
 import com.coolerpromc.ancientcreature.entity.Species;
 import com.coolerpromc.ancientcreature.entity.custom.AncientCreatureEntity;
@@ -81,6 +82,7 @@ public class BabyCreatureCapsule extends Item {
                     creature.setCommand(CreatureCommand.ROAM);
                 }
                 level.addFreshEntity(spawned);
+                CreatureMilestones.onReleased(user, species);
                 itemStack.consume(1, user);
                 level.gameEvent(user, GameEvent.ENTITY_PLACE, spawnPos);
             }

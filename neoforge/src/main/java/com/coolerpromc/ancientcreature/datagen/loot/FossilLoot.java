@@ -20,9 +20,9 @@ import static com.coolerpromc.ancientcreature.item.FossilPart.*;
 
 final class FossilLoot {
 
-    static final List<Species> MARINE = List.of(Species.of("plesiosaurus"), Species.of("mosasaurus"), Species.of("dunkleosteus"), Species.MEGALODON, Species.PTERANODON);
+    static final List<Species> MARINE = List.of(Species.of("plesiosaurus"), Species.of("mosasaurus"), Species.of("dunkleosteus"), Species.of("ichthyosaurus"), Species.of("archelon"), Species.MEGALODON, Species.PTERANODON);
 
-    static final List<Species> ICE_AGE = List.of(Species.of("woolly_mammoth"), Species.of("woolly_rhinoceros"), Species.of("dire_wolf"), Species.of("smilodon"));
+    static final List<Species> ICE_AGE = List.of(Species.of("woolly_mammoth"), Species.of("woolly_rhinoceros"), Species.of("dire_wolf"), Species.of("smilodon"), Species.of("cave_bear"), Species.of("megaloceros"));
 
     private FossilLoot() {
     }

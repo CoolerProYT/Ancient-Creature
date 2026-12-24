@@ -21,6 +21,7 @@ Most creatures need only a profile — a named bundle of components.
 | `ancientcreature:sauropod_browser` | Towering herd herbivore that seeks canopy leaves, browses without breaking them and retaliates with melee | Brachiosaurus |
 | `ancientcreature:apex_predator` | Roars, then charges. Hunts players and animals **when hungry**, hostiles always. Adults only | Tyrannosaurus Rex |
 | `ancientcreature:aquatic_predator` | Swims, seeks water when beached, hunts anything in the water **when hungry**. No breeding | Megalodon |
+| `ancientcreature:aquatic_passive` | Swims, seeks water when beached, panics when hurt, breeds and follows food. Never attacks | Ichthyosaurus, Archelon |
 | `ancientcreature:flying_passive` | Flies, is tempted down by food, breeds, does not fight back | — |
 | `ancientcreature:flying_predator` | Circles its target, then dives. Hunts animals and players **when hungry** | Pteranodon |
 

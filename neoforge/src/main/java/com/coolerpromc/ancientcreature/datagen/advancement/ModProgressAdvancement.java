@@ -1,5 +1,6 @@
 package com.coolerpromc.ancientcreature.datagen.advancement;
 
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.Constants;
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.data.component.ModDataComponents;
@@ -9,6 +10,10 @@ import com.coolerpromc.ancientcreature.item.FossilPart;
 import com.coolerpromc.ancientcreature.item.ModItems;
 import com.coolerpromc.ancientcreature.registry.ModRegistries;
 import com.coolerpromc.ancientcreature.tag.ModItemTags;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.world.item.Items;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -111,10 +116,45 @@ public class ModProgressAdvancement extends AdvancementSubProvider {
             "obtain_incubator", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.INCUBATOR.getItem())
         );
 
-        itemAdvancement(
+        AdvancementHolder revived = itemAdvancement(
             incubator, ModItems.BABY_CREATURE_CAPSULE, "revive_creature", AdvancementType.CHALLENGE,
             "obtain_baby_creature", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BABY_CREATURE_CAPSULE)
         );
+
+        this.creatureCare(obtainFossil, revived);
+    }
+
+    private void creatureCare(AdvancementHolder obtainFossil, AdvancementHolder revived) {
+        this.milestone(obtainFossil, ModBlocks.FOSSIL_DISPLAY.getItem(), CreatureMilestones.SKELETON, AdvancementType.GOAL);
+
+        AdvancementHolder trough = itemAdvancement(
+            revived, ModBlocks.FEEDING_TROUGH.getItem(), "craft_feeding_trough", AdvancementType.TASK,
+            "obtain_feeding_trough", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.FEEDING_TROUGH.getItem())
+        );
+        AdvancementHolder content = this.milestone(trough, Items.GOLDEN_APPLE, CreatureMilestones.CONTENT, AdvancementType.TASK);
+        this.milestone(content, ModBlocks.EGG.getItem(), CreatureMilestones.BREED, AdvancementType.GOAL);
+        this.milestone(revived, ModItems.TRANSPORT_CAPSULE, CreatureMilestones.CAPTURE, AdvancementType.TASK);
+
+        AdvancementHolder ride = this.milestone(revived, ModItems.CREATURE_SADDLE, CreatureMilestones.RIDE, AdvancementType.TASK);
+        this.milestone(ride, ModItems.PREHISTORIC_FEATHER, CreatureMilestones.RIDE_FLYING, AdvancementType.GOAL);
+        this.milestone(ride, ModItems.MEGALODON_TOOTH, CreatureMilestones.RIDE_AQUATIC, AdvancementType.GOAL);
+        this.milestone(ride, ModItems.IRON_CREATURE_ARMOR, CreatureMilestones.ARMOR, AdvancementType.TASK);
+
+        AdvancementHolder hybrid = this.milestone(revived, ModItems.GENOME_CARTRIDGE_COMPLETED, CreatureMilestones.HYBRID, AdvancementType.GOAL);
+        Advancement.Builder everySpecies = Advancement.Builder.advancement()
+            .parent(hybrid)
+            .display(ModItems.FIELD_GUIDE.asItem(), title(CreatureMilestones.REVIVE_ALL), description(CreatureMilestones.REVIVE_ALL), AdvancementType.CHALLENGE, true, true, false)
+            .rewards(AdvancementRewards.Builder.experience(1000));
+        CreatureMilestones.SHIPPED_SPECIES.forEach(species -> everySpecies.addCriterion(species, granted()));
+        everySpecies.save(output, Constants.id("progression/" + CreatureMilestones.REVIVE_ALL).toString());
+    }
+
+    private AdvancementHolder milestone(AdvancementHolder parent, ItemLike icon, String name, AdvancementType type) {
+        return itemAdvancement(parent, icon, name, type, CreatureMilestones.CRITERION, granted());
+    }
+
+    private static Criterion<?> granted() {
+        return CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance());
     }
 
     private AdvancementHolder itemAdvancement(AdvancementHolder parent, ItemLike icon, String name, AdvancementType type, String criterionName, Criterion<?> criterion) {

@@ -90,6 +90,16 @@ Eight kinds of fossil can turn up. They differ in how much of the animal survive
 
 The left icon is the dirty fossil as dug up, the right is the cleaned one. Completeness is rolled when the fossil drops, then adjusted by the chisel.
 
+## Displaying fossils
+
+<RecipeCard id="fossil_display" />
+
+The **Fossil Display Stand** turns spare fossils into a mounted skeleton. Right-click it with a [clean and identified](./cleaning-and-identifying) **Skull**, **Vertebra**, **Rib** and **Limb** of one species. Each fossil fills in its part of the skeleton, and any completeness will do.
+
+- Right-click with an empty hand to switch between full, half and quarter size.
+- Sneak and right-click with an empty hand to take the last fossil back. Breaking the stand drops them all.
+- A comparator reads how many fossils it holds.
+
 ## Chisels
 
 Chisels mine fossil ore and rock piles. How a chisel changes a fossil depends on where it came from:

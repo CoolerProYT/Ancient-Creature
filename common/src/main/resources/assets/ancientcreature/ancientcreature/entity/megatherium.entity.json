@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:megatherium",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/megatherium",
+        "mottled": "textures/entity/megatherium_mottled",
+        "saddle": "textures/entity/gear/megatherium_saddle",
+        "armor_iron": "textures/entity/gear/megatherium_armor_iron",
+        "armor_golden": "textures/entity/gear/megatherium_armor_golden",
+        "armor_diamond": "textures/entity/gear/megatherium_armor_diamond",
+        "armor_netherite": "textures/entity/gear/megatherium_armor_netherite",
+        "skeleton": "textures/entity/skeleton/megatherium"
+      },
+      "geometry": {
+        "default": "geometry.megatherium",
+        "skeleton": "geometry.megatherium.skeleton"
+      },
+      "animations": {
+        "idle": "animation.megatherium.idle",
+        "walk": "animation.megatherium.walk",
+        "run": "animation.megatherium.run",
+        "attack": "animation.megatherium.attack",
+        "special": "animation.megatherium.special",
+        "hurt": "animation.megatherium.hurt",
+        "death": "animation.megatherium.death",
+        "roar": "animation.megatherium.roar",
+        "sit": "animation.megatherium.sit",
+        "look_at": "animation.megatherium.look_at",
+        "main": "controller.animation.megatherium.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.megatherium"
+      ]
+    }
+  }
+}

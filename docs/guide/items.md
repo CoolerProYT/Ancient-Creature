@@ -68,6 +68,7 @@ Every lab machine has an upgrade panel to the right of its screen with two modul
 <RecipeCard id="electric_fence" />
 <RecipeCard id="reinforced_fence" />
 <RecipeCard id="reinforced_fence_gate" />
+<RecipeCard id="feeding_trough" />
 </div>
 
 Distressed large creatures smash wooden fences, walls and glass, but not these. The electric fence shocks anything that touches it while it carries a redstone charge. See [Enclosures](./keeping-creatures#enclosures).
@@ -78,6 +79,7 @@ Distressed large creatures smash wooden fences, walls and glass, but not these. 
 <RecipeCard id="creature_saddle" />
 <RecipeCard id="horn_whistle" />
 <RecipeCard id="horn_whistle_from_goat_horn" />
+<RecipeCard id="transport_capsule" />
 <RecipeCard id="iron_creature_armor" />
 <RecipeCard id="golden_creature_armor" />
 <RecipeCard id="diamond_creature_armor" />

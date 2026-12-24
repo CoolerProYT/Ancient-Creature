@@ -23,6 +23,9 @@ public class ModBlockEntities {
     public static final RegistryHandler<BlockEntityType<?>, BlockEntityType<PlaceholderBlockEntity>> PLACEHOLDER = register("placeholder", PlaceholderBlockEntity::new, List.of(ModBlocks.PLACEHOLDER.block()));
     public static final RegistryHandler<BlockEntityType<?>, BlockEntityType<EggBlockEntity>> EGG = register("egg", EggBlockEntity::new, List.of(ModBlocks.EGG.block()));
 
+    public static final RegistryHandler<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> FEEDING_TROUGH = register("feeding_trough", FeedingTroughBlockEntity::new, List.of(ModBlocks.FEEDING_TROUGH.block()));
+    public static final RegistryHandler<BlockEntityType<?>, BlockEntityType<FossilDisplayBlockEntity>> FOSSIL_DISPLAY = register("fossil_display", FossilDisplayBlockEntity::new, List.of(ModBlocks.FOSSIL_DISPLAY.block()));
+
     public static <T extends BlockEntity> RegistryHandler<BlockEntityType<?>, BlockEntityType<T>> register(String name, BlockEntityTypeFactory<T> factory, List<Supplier<? extends Block>> blocks){
         return Services.REGISTRY.registerBlockEntityType(name, factory, blocks);
     }

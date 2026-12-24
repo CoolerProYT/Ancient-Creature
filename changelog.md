@@ -1,16 +1,12 @@
-## 26.4.0.1
-- Creatures now turn their head and neck toward whatever they are looking at, including while walking, attacking and sitting
-- Rebuilt every walk and run so planted feet stay where they land instead of sliding; steps now follow the creature's real speed and size, babies included
-- Creatures switch to their run animation whenever they move fast, not only while sprinting
-- Tyrannosaurus Rex, Tyrannoraptor, Triceratops, Stegoceratops, Ankylosaurus, Brachiosaurus, Deinonychus, Megalodon and Pteranodon got the running, sitting, hurt, death and eating animations they were missing
-- Triceratops and Stegoceratops have a horn attack and a head-down charge
-- Ankylosaurus, Brachiosaurus, Deinonychus and Pteranodon now bend their knees and ankles
-- Legs keep moving while a creature attacks or is hurt, and slow attacks such as tail swings and stomps are no longer cut short
-- Four-legged creatures lie down properly when ordered to sit, and dead creatures rest on the ground instead of hovering
-- Swimming creatures no longer bend their heads sharply when eating
-- Remodeled Woolly Rhinoceros, Tyrannosaurus Rex, Triceratops, Stegoceratops, Smilodon, Brachiosaurus, Woolly Mammoth and Dire Wolf
-- Fixed hidden or stray eyes, misplaced teeth and floating spikes on several other creatures
-- Fixed overlapping surfaces that could flicker, such as the Spinosaurus sail and Quetzalcoatlus wings
-- Repainted all creature skins: less speckled, with brighter Woolly Mammoth, Woolly Rhinoceros, Tyrannosaurus Rex, Tyrannoraptor, Deinonychus and Arthropleura
-- Redrew all saddle and armor overlays to fit the new models
-- Resource packs that replace creature textures or models need updating, because the texture layouts changed
+## 26.4.0.2
+- Added 8 creatures: Ichthyosaurus, Archelon, Meganeura, Dodo, Megaloceros, Megatherium, Cave Bear and the Spinotaurus, a hybrid of Spinosaurus and Carnotaurus
+- Added the Feeding Trough: creatures walk or swim up to it and eat whatever suits their diet, before they get hungry enough to hunt. It can be filled by hoppers and placed in water
+- Added the Transport Capsule: a reusable capsule that picks up a creature you own and releases it somewhere else with its age, traits, gear, name and health unchanged
+- Added the Fossil Display Stand: mount a skeleton of any species from a clean, identified Skull, Vertebra, Rib and Limb, in three sizes
+- Added 11 advancements for riding, breeding, armor, hybrids, displays and reviving every species
+- Added a Pens and Displays chapter to the Field Guide
+- Added `FeedingTrough.range` to the config
+- Added the `ancientcreature:aquatic_passive` behavior profile and optional `skeleton` models for species packs
+- The Horn Whistle now works on saddled creatures instead of mounting them
+- Eggs from flying and swimming creatures are now laid on the ground or sea floor instead of floating
+- Fixed the Field Guide saying that riding needs no saddle

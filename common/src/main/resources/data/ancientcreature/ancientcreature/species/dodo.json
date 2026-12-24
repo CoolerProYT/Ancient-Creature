@@ -1,0 +1,85 @@
+{
+  "format_version": 1,
+  "loot_table": "ancientcreature:entities/dodo",
+  "entity_category": "land",
+  "physical": {
+    "width": 0.65,
+    "height": 1.05,
+    "eye_height": 0.95
+  },
+  "attributes": {
+    "max_health": 12,
+    "movement_speed": 0.22,
+    "attack_damage": 2,
+    "attack_knockback": 0.2,
+    "follow_range": 16.0,
+    "knockback_resistance": 0.0,
+    "armor": 0
+  },
+  "growth": {
+    "adult_age": 12000,
+    "baby_scale": 0.45,
+    "adult_scale": 1.0
+  },
+  "behavior": {
+    "profile": "ancientcreature:passive",
+    "components": [
+      {
+        "type": "ancientcreature:graze",
+        "duration": 60,
+        "chance": 260,
+        "hunger_value": 4.0
+      },
+      {
+        "type": "ancientcreature:herding",
+        "speed_modifier": 1.0,
+        "search_range": 20.0,
+        "join_distance": 8.0,
+        "stop_distance": 3.0
+      }
+    ]
+  },
+  "spawn": {
+    "biomes": "#ancientcreature:spawns_dodo",
+    "incubation_time": 600
+  },
+  "sounds": {
+    "ambient": "ancientcreature:entity.dodo.ambient",
+    "hurt": "ancientcreature:entity.dodo.hurt",
+    "death": "ancientcreature:entity.dodo.death",
+    "step": "ancientcreature:entity.dodo.step",
+    "attack": "ancientcreature:entity.dodo.attack",
+    "alert": "ancientcreature:entity.dodo.alert",
+    "ambient_interval": 280
+  },
+  "diet": {
+    "items": [
+      "minecraft:melon_seeds",
+      "minecraft:wheat_seeds",
+      "minecraft:sweet_berries",
+      "minecraft:cocoa_beans"
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "weight": 82
+    },
+    {
+      "id": "mottled",
+      "weight": 18
+    }
+  ],
+  "care": {
+    "climate": "warm",
+    "social": "herd",
+    "group_min": 3,
+    "group_max": 14
+  },
+  "riding": {
+    "ability": "none",
+    "cooldown": 100,
+    "power": 1.0,
+    "rideable": false
+  }
+}

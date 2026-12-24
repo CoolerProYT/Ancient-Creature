@@ -268,6 +268,54 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
             .add(Biomes.SUNFLOWER_PLAINS)
             .add(Biomes.MEADOW);
 
+        tag(ModBiomeTags.SPAWNS_ICHTHYOSAURUS)
+            .add(Biomes.WARM_OCEAN)
+            .add(Biomes.LUKEWARM_OCEAN)
+            .add(Biomes.DEEP_LUKEWARM_OCEAN)
+            .add(Biomes.OCEAN);
+
+        tag(ModBiomeTags.SPAWNS_ARCHELON)
+            .add(Biomes.WARM_OCEAN)
+            .add(Biomes.LUKEWARM_OCEAN)
+            .add(Biomes.DEEP_LUKEWARM_OCEAN)
+            .add(Biomes.DEEP_OCEAN)
+            .add(Biomes.BEACH);
+
+        tag(ModBiomeTags.SPAWNS_MEGANEURA)
+            .add(Biomes.SWAMP)
+            .add(Biomes.MANGROVE_SWAMP)
+            .add(Biomes.LUSH_CAVES)
+            .add(Biomes.BAMBOO_JUNGLE);
+
+        tag(ModBiomeTags.SPAWNS_DODO)
+            .add(Biomes.BEACH)
+            .add(Biomes.SPARSE_JUNGLE)
+            .add(Biomes.JUNGLE)
+            .add(Biomes.FLOWER_FOREST);
+
+        tag(ModBiomeTags.SPAWNS_MEGALOCEROS)
+            .add(Biomes.TAIGA)
+            .add(Biomes.SNOWY_TAIGA)
+            .add(Biomes.OLD_GROWTH_PINE_TAIGA)
+            .add(Biomes.OLD_GROWTH_SPRUCE_TAIGA)
+            .add(Biomes.MEADOW)
+            .add(Biomes.GROVE);
+
+        tag(ModBiomeTags.SPAWNS_MEGATHERIUM)
+            .add(Biomes.PLAINS)
+            .add(Biomes.FOREST)
+            .add(Biomes.SAVANNA)
+            .add(Biomes.SAVANNA_PLATEAU)
+            .add(Biomes.SPARSE_JUNGLE);
+
+        tag(ModBiomeTags.SPAWNS_CAVE_BEAR)
+            .add(Biomes.SNOWY_TAIGA)
+            .add(Biomes.TAIGA)
+            .add(Biomes.GROVE)
+            .add(Biomes.SNOWY_SLOPES)
+            .add(Biomes.WINDSWEPT_FOREST)
+            .add(Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+
         tag(ModBiomeTags.SPAWNS_WOOLLY_RHINOCEROS)
             .add(Biomes.SNOWY_PLAINS)
             .add(Biomes.ICE_SPIKES)

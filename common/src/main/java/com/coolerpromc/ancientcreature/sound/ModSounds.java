@@ -82,7 +82,15 @@ public class ModSounds {
         "gallimimus",
         "therizinosaurus",
         "compsognathus",
-        "diplodocus"
+        "diplodocus",
+        "ichthyosaurus",
+        "archelon",
+        "meganeura",
+        "dodo",
+        "megaloceros",
+        "megatherium",
+        "cave_bear",
+        "spinotaurus"
     );
 
     public static RegistryHandler<SoundEvent, SoundEvent> register(String name){

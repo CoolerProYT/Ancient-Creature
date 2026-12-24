@@ -114,6 +114,24 @@ Gear overlays are ordinary texture layers on the creature's own geometry, so a s
 the same size as the skin and only paints the pixels the gear covers. `query.armor_tier` is `0` without
 armor, then `1`–`4` for iron, golden, diamond and netherite.
 
+## Skeleton
+
+The Fossil Display Stand draws the geometry and texture named `skeleton`:
+
+```json
+"textures": { "skeleton": "textures/entity/skeleton/triceratops" },
+"geometry": { "skeleton": "geometry.triceratops.skeleton" }
+```
+
+Both are optional. Without them the stand draws the ordinary model tinted like bone. The four fossils each reveal a section, sorted by bone name:
+
+| Fossil | Bones |
+| --- | --- |
+| Skull | `head`, `jaw`, `skull` and everything attached to them |
+| Rib | Names ending in `_ribs` |
+| Limb | Names starting with `leg`, `arm`, `foot`, `lower`, `wing`, `fin_`, `flipper` and similar, and everything attached |
+| Vertebra | All the rest |
+
 ## Species settings
 
 `assets/<namespace>/ancientcreature/species/<name>.json`

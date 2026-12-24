@@ -47,6 +47,13 @@ public class ModBiomeTags {
     public static final TagKey<Biome> SPAWNS_THERIZINOSAURUS = create("spawns_therizinosaurus");
     public static final TagKey<Biome> SPAWNS_COMPSOGNATHUS = create("spawns_compsognathus");
     public static final TagKey<Biome> SPAWNS_DIPLODOCUS = create("spawns_diplodocus");
+    public static final TagKey<Biome> SPAWNS_ICHTHYOSAURUS = create("spawns_ichthyosaurus");
+    public static final TagKey<Biome> SPAWNS_ARCHELON = create("spawns_archelon");
+    public static final TagKey<Biome> SPAWNS_MEGANEURA = create("spawns_meganeura");
+    public static final TagKey<Biome> SPAWNS_DODO = create("spawns_dodo");
+    public static final TagKey<Biome> SPAWNS_MEGALOCEROS = create("spawns_megaloceros");
+    public static final TagKey<Biome> SPAWNS_MEGATHERIUM = create("spawns_megatherium");
+    public static final TagKey<Biome> SPAWNS_CAVE_BEAR = create("spawns_cave_bear");
     public static final TagKey<Biome> SPAWNS_WOOLLY_RHINOCEROS = create("spawns_woolly_rhinoceros");
 
     private static TagKey<Biome> create(String name){

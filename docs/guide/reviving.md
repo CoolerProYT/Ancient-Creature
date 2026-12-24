@@ -88,7 +88,7 @@ Capsules can't be used on Peaceful difficulty, or where too many creatures alrea
 
 ## Breeding
 
-Two adults of the same species can be bred by feeding them their [diet](./creatures) items. Instead of a baby appearing, they lay an **egg** on the spot. It hatches after the species' incubation time into a baby owned by the nearest player within 10 blocks. With Jade installed, look at the egg to see how long is left.
+Two adults of the same species can be bred by feeding them their [diet](./creatures) items. Instead of a baby appearing, they lay an **egg** on the spot, or on the ground or sea floor below if they fly or swim. It hatches after the species' incubation time into a baby owned by the nearest player within 10 blocks. With Jade installed, look at the egg to see how long is left.
 
 Both parents must be:
 
