@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "loot_table": "ancientcreature:entities/archelon",
+  "entity_category": "aquatic",
+  "physical": {
+    "width": 2.2,
+    "height": 1.05,
+    "eye_height": 0.7
+  },
+  "attributes": {
+    "max_health": 95,
+    "movement_speed": 0.62,
+    "attack_damage": 8,
+    "attack_knockback": 0.8,
+    "follow_range": 20.0,
+    "knockback_resistance": 0.8,
+    "armor": 14
+  },
+  "growth": {
+    "adult_age": 30000,
+    "baby_scale": 0.45,
+    "adult_scale": 1.0
+  },
+  "behavior": {
+    "profile": "ancientcreature:aquatic_passive"
+  },
+  "spawn": {
+    "biomes": "#ancientcreature:spawns_archelon",
+    "incubation_time": 1700
+  },
+  "sounds": {
+    "ambient": "ancientcreature:entity.archelon.ambient",
+    "hurt": "ancientcreature:entity.archelon.hurt",
+    "death": "ancientcreature:entity.archelon.death",
+    "step": "ancientcreature:entity.archelon.step",
+    "attack": "ancientcreature:entity.archelon.attack",
+    "alert": "ancientcreature:entity.archelon.alert",
+    "ambient_interval": 280
+  },
+  "diet": {
+    "items": [
+      "minecraft:kelp",
+      "minecraft:seagrass",
+      "minecraft:dried_kelp"
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "weight": 82
+    },
+    {
+      "id": "mottled",
+      "weight": 18
+    }
+  ],
+  "respiration": "amphibious",
+  "care": {
+    "climate": "any",
+    "social": "pair",
+    "space": 700
+  },
+  "riding": {
+    "ability": "dive",
+    "cooldown": 120,
+    "power": 0.7
+  }
+}

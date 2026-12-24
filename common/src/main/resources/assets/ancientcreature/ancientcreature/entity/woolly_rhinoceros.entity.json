@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/woolly_rhinoceros_armor_iron",
         "armor_golden": "textures/entity/gear/woolly_rhinoceros_armor_golden",
         "armor_diamond": "textures/entity/gear/woolly_rhinoceros_armor_diamond",
-        "armor_netherite": "textures/entity/gear/woolly_rhinoceros_armor_netherite"
+        "armor_netherite": "textures/entity/gear/woolly_rhinoceros_armor_netherite",
+        "skeleton": "textures/entity/skeleton/woolly_rhinoceros"
       },
       "geometry": {
-        "default": "geometry.woolly_rhinoceros"
+        "default": "geometry.woolly_rhinoceros",
+        "skeleton": "geometry.woolly_rhinoceros.skeleton"
       },
       "animations": {
         "idle": "animation.woolly_rhinoceros.idle",

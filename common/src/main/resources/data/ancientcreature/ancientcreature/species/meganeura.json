@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "loot_table": "ancientcreature:entities/meganeura",
+  "entity_category": "flying",
+  "physical": {
+    "width": 0.8,
+    "height": 0.45,
+    "eye_height": 0.26
+  },
+  "attributes": {
+    "max_health": 10,
+    "movement_speed": 0.3,
+    "flying_speed": 0.55,
+    "attack_damage": 2,
+    "attack_knockback": 0.1,
+    "follow_range": 16.0,
+    "knockback_resistance": 0.0,
+    "armor": 2
+  },
+  "growth": {
+    "adult_age": 10000,
+    "baby_scale": 0.45,
+    "adult_scale": 1.0
+  },
+  "behavior": {
+    "profile": "ancientcreature:flying_passive",
+    "components": [
+      {
+        "type": "ancientcreature:fly",
+        "speed_modifier": 1.15,
+        "wander_range": 12,
+        "vertical_range": 6,
+        "min_altitude": 1,
+        "max_altitude": 8,
+        "interval": 6
+      }
+    ]
+  },
+  "spawn": {
+    "biomes": "#ancientcreature:spawns_meganeura",
+    "incubation_time": 600
+  },
+  "sounds": {
+    "ambient": "ancientcreature:entity.meganeura.ambient",
+    "hurt": "ancientcreature:entity.meganeura.hurt",
+    "death": "ancientcreature:entity.meganeura.death",
+    "step": "ancientcreature:entity.meganeura.step",
+    "attack": "ancientcreature:entity.meganeura.attack",
+    "alert": "ancientcreature:entity.meganeura.alert",
+    "ambient_interval": 280
+  },
+  "diet": {
+    "items": [
+      "minecraft:spider_eye",
+      "minecraft:fermented_spider_eye"
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "weight": 82
+    },
+    {
+      "id": "mottled",
+      "weight": 18
+    }
+  ],
+  "care": {
+    "climate": "warm",
+    "social": "herd",
+    "group_min": 2,
+    "group_max": 12
+  },
+  "riding": {
+    "ability": "none",
+    "cooldown": 100,
+    "power": 1.0,
+    "rideable": false
+  }
+}

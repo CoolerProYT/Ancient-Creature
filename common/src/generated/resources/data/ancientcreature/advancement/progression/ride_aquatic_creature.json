@@ -1,0 +1,26 @@
+{
+  "parent": "ancientcreature:progression/ride_creature",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.ride_aquatic_creature.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "ancientcreature:megalodon_tooth"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.ride_aquatic_creature.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

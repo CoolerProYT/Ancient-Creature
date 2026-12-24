@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/diplodocus_armor_iron",
         "armor_golden": "textures/entity/gear/diplodocus_armor_golden",
         "armor_diamond": "textures/entity/gear/diplodocus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/diplodocus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/diplodocus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/diplodocus"
       },
       "geometry": {
-        "default": "geometry.diplodocus"
+        "default": "geometry.diplodocus",
+        "skeleton": "geometry.diplodocus.skeleton"
       },
       "animations": {
         "idle": "animation.diplodocus.idle",

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "feed": "ancientcreature:block/feeding_trough_feed",
+    "particle": "ancientcreature:block/feeding_trough_feed"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4.5,
+        4
+      ],
+      "to": [
+        14,
+        5.25,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#feed"
+        }
+      }
+    }
+  ]
+}

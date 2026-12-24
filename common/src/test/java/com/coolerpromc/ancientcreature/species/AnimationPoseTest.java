@@ -81,7 +81,7 @@ class AnimationPoseTest {
     void everyShippedClipResolvesAllOfItsBones() throws IOException {
         for (String species : new String[]{"tyrannosaurus_rex", "triceratops", "megalodon", "pteranodon", "ankylosaurus", "deinonychus", "brachiosaurus",
             "stegosaurus", "parasaurolophus", "spinosaurus", "carnotaurus", "velociraptor", "dilophosaurus", "argentinosaurus", "quetzalcoatlus",
-            "mosasaurus", "plesiosaurus", "dunkleosteus", "smilodon", "woolly_mammoth", "woolly_rhinoceros", "dire_wolf", "arthropleura","allosaurus", "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus"}) {
+            "mosasaurus", "plesiosaurus", "dunkleosteus", "smilodon", "woolly_mammoth", "woolly_rhinoceros", "dire_wolf", "arthropleura","allosaurus", "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus", "ichthyosaurus", "archelon", "meganeura", "dodo", "megaloceros", "megatherium", "cave_bear", "spinotaurus"}) {
             Map<String, BedrockAnimation> animations = loadAnimations(species);
             for (Map.Entry<String, BedrockAnimation> entry : animations.entrySet()) {
                 BakedBedrockModel root = BedrockModelBaker.bake(loadGeometry(species));
@@ -111,7 +111,7 @@ class AnimationPoseTest {
         "dunkleosteus", "mosasaurus", "parasaurolophus", "plesiosaurus", "quetzalcoatlus", "smilodon",
         "spinosaurus", "stegosaurus", "velociraptor", "woolly_mammoth", "woolly_rhinoceros", "allosaurus",
         "pachycephalosaurus", "gallimimus", "therizinosaurus", "compsognathus", "diplodocus", "tyrannosaurus_rex",
-        "tyrannoraptor", "triceratops", "stegoceratops", "ankylosaurus", "brachiosaurus", "deinonychus", "megalodon", "pteranodon"})
+        "tyrannoraptor", "triceratops", "stegoceratops", "ankylosaurus", "brachiosaurus", "deinonychus", "megalodon", "pteranodon", "ichthyosaurus", "archelon", "meganeura", "dodo", "megaloceros", "megatherium", "cave_bear", "spinotaurus"})
     void revisedDeathClipsFinishBeforeVanillaRemovesTheEntity(String species) throws IOException {
         BedrockAnimation death = loadAnimations(species).get("animation." + species + ".death");
         assertTrue(death.length() <= 0.8F, "Leave four ticks for the final pose before vanilla removes the body at tick 20");

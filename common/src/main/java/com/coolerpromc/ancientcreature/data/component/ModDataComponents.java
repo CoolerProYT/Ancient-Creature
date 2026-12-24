@@ -1,6 +1,7 @@
 package com.coolerpromc.ancientcreature.data.component;
 
 import com.coolerpromc.ancientcreature.Constants;
+import com.coolerpromc.ancientcreature.data.component.custom.CapturedCreature;
 import com.coolerpromc.ancientcreature.data.component.custom.CreatureGenome;
 import com.coolerpromc.ancientcreature.data.component.custom.DNAData;
 import com.coolerpromc.ancientcreature.data.component.custom.FossilDamageRate;
@@ -25,6 +26,8 @@ public class ModDataComponents {
     public static final RegistryHandler.Components<CreatureGenome> GENOME = register("genome", b -> b.persistent(CreatureGenome.CODEC).networkSynchronized(CreatureGenome.STREAM_CODEC).cacheEncoding());
     public static final RegistryHandler.Components<FossilDamageRate> FOSSIL_DAMAGE_RATE = register("fossil_damage_rate", b -> b.persistent(FossilDamageRate.CODEC).networkSynchronized(FossilDamageRate.STREAM_CODEC).cacheEncoding());
     public static final RegistryHandler.Components<FossilOreBonus> FOSSIL_ORE_BONUS = register("fossil_ore_bonus", b -> b.persistent(FossilOreBonus.CODEC).networkSynchronized(FossilOreBonus.STREAM_CODEC).cacheEncoding());
+
+    public static final RegistryHandler.Components<CapturedCreature> CAPTURED_CREATURE = register("captured_creature", b -> b.persistent(CapturedCreature.CODEC).networkSynchronized(CapturedCreature.STREAM_CODEC).cacheEncoding());
 
     public static @Nullable Species speciesOf(ItemStack stack) {
         GenomeData genomeData = stack.get(GENOME_DATA.get());

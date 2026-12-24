@@ -1,0 +1,26 @@
+{
+  "parent": "ancientcreature:progression/obtain_fossil",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.complete_skeleton.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "ancientcreature:fossil_display"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.complete_skeleton.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

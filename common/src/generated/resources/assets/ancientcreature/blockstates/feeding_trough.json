@@ -1,0 +1,152 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_1"
+      },
+      "when": {
+        "facing": "north",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_2"
+      },
+      "when": {
+        "facing": "north",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_3"
+      },
+      "when": {
+        "facing": "north",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_1"
+      },
+      "when": {
+        "facing": "south",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_2"
+      },
+      "when": {
+        "facing": "south",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_3"
+      },
+      "when": {
+        "facing": "south",
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough",
+        "y": 90
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "ancientcreature:block/feeding_trough_fill_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "west",
+        "fill": "3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fossil_part": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ancientcreature:fossil_part"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ancientcreature:fossil_display"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fossil_part"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ancientcreature:fossil_display"
+    ]
+  }
+}

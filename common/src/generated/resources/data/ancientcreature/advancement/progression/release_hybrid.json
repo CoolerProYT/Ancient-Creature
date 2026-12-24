@@ -1,0 +1,26 @@
+{
+  "parent": "ancientcreature:progression/revive_creature",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.release_hybrid.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "ancientcreature:genome_cartridge_completed"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.release_hybrid.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

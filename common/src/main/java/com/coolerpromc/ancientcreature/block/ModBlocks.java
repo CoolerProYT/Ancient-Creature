@@ -47,6 +47,11 @@ public class ModBlocks {
     public static final BlockItemRegistryHandler<ElectricFenceBlock> ELECTRIC_FENCE = registerBlock("electric_fence", ElectricFenceBlock::new,
         BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion());
 
+    public static final BlockItemRegistryHandler<FeedingTroughBlock> FEEDING_TROUGH = registerBlock("feeding_trough", FeedingTroughBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion());
+    public static final BlockItemRegistryHandler<FossilDisplayBlock> FOSSIL_DISPLAY = registerBlock("fossil_display", FossilDisplayBlock::new,
+        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).sound(SoundType.STONE).noOcclusion());
+
     public static <B extends Block> BlockItemRegistryHandler<B> registerBlock(String name, Function<BlockBehaviour.Properties, B> func, BlockBehaviour.Properties properties){
         RegistryHandler.Blocks<B> block = Services.REGISTRY.registerBlock(name, func, properties);
         RegistryHandler.Items<BlockItem> item = ModItems.registerItem(name, p -> new BlockItem(block.get(), p.useBlockDescriptionPrefix()));

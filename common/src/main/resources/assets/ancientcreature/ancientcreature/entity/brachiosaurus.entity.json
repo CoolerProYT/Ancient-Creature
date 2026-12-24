@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/brachiosaurus_armor_iron",
         "armor_golden": "textures/entity/gear/brachiosaurus_armor_golden",
         "armor_diamond": "textures/entity/gear/brachiosaurus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/brachiosaurus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/brachiosaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/brachiosaurus"
       },
       "geometry": {
-        "default": "geometry.brachiosaurus"
+        "default": "geometry.brachiosaurus",
+        "skeleton": "geometry.brachiosaurus.skeleton"
       },
       "animations": {
         "idle": "animation.brachiosaurus.idle",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ancientcreature:block/fossil_display",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ancientcreature:block/fossil_display"
+    },
+    "facing=south": {
+      "model": "ancientcreature:block/fossil_display",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ancientcreature:block/fossil_display",
+      "y": 270
+    }
+  }
+}

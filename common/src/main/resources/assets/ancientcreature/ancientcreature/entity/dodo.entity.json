@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:dodo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/dodo",
+        "mottled": "textures/entity/dodo_mottled",
+        "saddle": "textures/entity/gear/dodo_saddle",
+        "armor_iron": "textures/entity/gear/dodo_armor_iron",
+        "armor_golden": "textures/entity/gear/dodo_armor_golden",
+        "armor_diamond": "textures/entity/gear/dodo_armor_diamond",
+        "armor_netherite": "textures/entity/gear/dodo_armor_netherite",
+        "skeleton": "textures/entity/skeleton/dodo"
+      },
+      "geometry": {
+        "default": "geometry.dodo",
+        "skeleton": "geometry.dodo.skeleton"
+      },
+      "animations": {
+        "idle": "animation.dodo.idle",
+        "walk": "animation.dodo.walk",
+        "run": "animation.dodo.run",
+        "attack": "animation.dodo.attack",
+        "special": "animation.dodo.special",
+        "hurt": "animation.dodo.hurt",
+        "death": "animation.dodo.death",
+        "roar": "animation.dodo.roar",
+        "sit": "animation.dodo.sit",
+        "look_at": "animation.dodo.look_at",
+        "main": "controller.animation.dodo.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.dodo"
+      ]
+    }
+  }
+}

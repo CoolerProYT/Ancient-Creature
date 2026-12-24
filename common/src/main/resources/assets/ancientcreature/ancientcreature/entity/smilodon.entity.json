@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/smilodon_armor_iron",
         "armor_golden": "textures/entity/gear/smilodon_armor_golden",
         "armor_diamond": "textures/entity/gear/smilodon_armor_diamond",
-        "armor_netherite": "textures/entity/gear/smilodon_armor_netherite"
+        "armor_netherite": "textures/entity/gear/smilodon_armor_netherite",
+        "skeleton": "textures/entity/skeleton/smilodon"
       },
       "geometry": {
-        "default": "geometry.smilodon"
+        "default": "geometry.smilodon",
+        "skeleton": "geometry.smilodon.skeleton"
       },
       "animations": {
         "idle": "animation.smilodon.idle",
