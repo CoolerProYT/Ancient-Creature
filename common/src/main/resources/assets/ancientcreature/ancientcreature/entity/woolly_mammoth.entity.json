@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/woolly_mammoth_armor_iron",
         "armor_golden": "textures/entity/gear/woolly_mammoth_armor_golden",
         "armor_diamond": "textures/entity/gear/woolly_mammoth_armor_diamond",
-        "armor_netherite": "textures/entity/gear/woolly_mammoth_armor_netherite"
+        "armor_netherite": "textures/entity/gear/woolly_mammoth_armor_netherite",
+        "skeleton": "textures/entity/skeleton/woolly_mammoth"
       },
       "geometry": {
-        "default": "geometry.woolly_mammoth"
+        "default": "geometry.woolly_mammoth",
+        "skeleton": "geometry.woolly_mammoth.skeleton"
       },
       "animations": {
         "idle": "animation.woolly_mammoth.idle",

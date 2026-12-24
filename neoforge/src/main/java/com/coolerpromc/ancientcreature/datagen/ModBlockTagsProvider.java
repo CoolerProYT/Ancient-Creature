@@ -26,7 +26,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             .add(ModBlocks.FROZEN_FOSSIL.block().key());
 
         tag(BlockTags.MINEABLE_WITH_AXE)
-            .add(ModBlocks.SIFTER.block().key());
+            .add(ModBlocks.SIFTER.block().key())
+            .add(ModBlocks.FEEDING_TROUGH.block().key());
 
         tag(ModBlockTags.FOSSIL_SEAM_REPLACEABLES)
             .addTag(BlockTags.TERRACOTTA)
@@ -44,6 +45,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             .add(ModBlocks.GENOME_SEQUENCER.block().key())
             .add(ModBlocks.EMBRYOGENESIS_CHAMBER.block().key())
             .add(ModBlocks.INCUBATOR.block().key())
+            .add(ModBlocks.FOSSIL_DISPLAY.block().key())
             .add(ModBlocks.REINFORCED_FENCE.block().key())
             .add(ModBlocks.REINFORCED_FENCE_GATE.block().key())
             .add(ModBlocks.ELECTRIC_FENCE.block().key());

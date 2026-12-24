@@ -11,6 +11,7 @@ import com.coolerpromc.ancientcreature.client.item.select.DNAIntegritySelect;
 import com.coolerpromc.ancientcreature.client.item.special.*;
 import com.coolerpromc.ancientcreature.item.DNAIntegrityLevel;
 import com.coolerpromc.ancientcreature.item.FossilPart;
+import com.coolerpromc.ancientcreature.data.component.ModDataComponents;
 import com.coolerpromc.ancientcreature.item.ModItems;
 import com.coolerpromc.ancientcreature.registry.ModRegistries;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -74,6 +75,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.EGG.getBlock(), new MultiVariant(WeightedList.of(new Variant(Constants.id("block/egg"))))));
 
         this.generateContainment(blockModels, itemModels);
+        this.generateHusbandry(blockModels, itemModels);
         itemModels.generateFlatItem(ModItems.FIELD_GUIDE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.STONE_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.COPPER_CHISEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -127,6 +129,33 @@ public class ModModelProvider extends ModelProvider {
 
     private static MultiVariant plain(Identifier model) {
         return new MultiVariant(WeightedList.of(new Variant(model)));
+    }
+
+    private void generateHusbandry(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        Block trough = ModBlocks.FEEDING_TROUGH.getBlock();
+        MultiPartGenerator parts = MultiPartGenerator.multiPart(trough);
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            boolean alongZ = facing.getAxis() == Direction.Axis.X;
+            MultiVariant frame = plain(Constants.id("block/feeding_trough"));
+            parts.with(new ConditionBuilder().term(FeedingTroughBlock.FACING, facing), alongZ ? frame.with(BlockModelGenerators.Y_ROT_90) : frame);
+            for (int fill = 1; fill <= FeedingTroughBlock.MAX_FILL; fill++) {
+                MultiVariant feed = plain(Constants.id("block/feeding_trough_fill_" + fill));
+                parts.with(new ConditionBuilder().term(FeedingTroughBlock.FACING, facing).term(FeedingTroughBlock.FILL, fill), alongZ ? feed.with(BlockModelGenerators.Y_ROT_90) : feed);
+            }
+        }
+        blockModels.blockStateOutput.accept(parts);
+        itemModels.itemModelOutput.accept(trough.asItem(), ItemModelUtils.plainModel(Constants.id("block/feeding_trough_inventory")));
+
+        Block display = ModBlocks.FOSSIL_DISPLAY.getBlock();
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(display, plain(Constants.id("block/fossil_display"))).with(horizontalFacing(FossilDisplayBlock.FACING)));
+        itemModels.itemModelOutput.accept(display.asItem(), ItemModelUtils.plainModel(Constants.id("block/fossil_display")));
+
+        Item capsule = ModItems.TRANSPORT_CAPSULE.get();
+        itemModels.itemModelOutput.accept(capsule, ItemModelUtils.conditional(
+            ItemModelUtils.hasComponent(ModDataComponents.CAPTURED_CREATURE.get()),
+            ItemModelUtils.plainModel(itemModels.createFlatItemModel(capsule, "_filled", ModelTemplates.FLAT_ITEM)),
+            ItemModelUtils.plainModel(itemModels.createFlatItemModel(capsule, ModelTemplates.FLAT_ITEM))
+        ));
     }
 
     private void generateContainment(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {

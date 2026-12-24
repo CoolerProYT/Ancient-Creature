@@ -77,6 +77,7 @@ public class AncientCreature {
         registerCapability(ModBlockEntities.GENOME_SEQUENCER, GenomeSequencerBlockEntity::getAutomationContainer, GenomeSequencerBlockEntity::getAllContainers);
         registerCapability(ModBlockEntities.EMBRYOGENESIS_CHAMBER, EmbryogenesisChamberBlockEntity::getAutomationContainer, EmbryogenesisChamberBlockEntity::getAllContainers);
         registerCapability(ModBlockEntities.INCUBATOR, IncubatorBlockEntity::getAutomationContainer, IncubatorBlockEntity::getAllContainers);
+        registerCapability(ModBlockEntities.FEEDING_TROUGH, (trough, side) -> trough, trough -> new Container[]{trough});
         registerCapability(ModBlockEntities.PLACEHOLDER, PlaceholderBlockEntity::getAutomationContainer, PlaceholderBlockEntity::getAllContainers);
     }
 

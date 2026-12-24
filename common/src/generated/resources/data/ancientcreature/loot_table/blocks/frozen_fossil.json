@@ -50,7 +50,9 @@
                               "ancientcreature:woolly_mammoth",
                               "ancientcreature:woolly_rhinoceros",
                               "ancientcreature:dire_wolf",
-                              "ancientcreature:smilodon"
+                              "ancientcreature:smilodon",
+                              "ancientcreature:cave_bear",
+                              "ancientcreature:megaloceros"
                             ]
                           }
                         ],

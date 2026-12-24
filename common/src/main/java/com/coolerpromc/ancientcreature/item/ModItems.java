@@ -13,6 +13,7 @@ import com.coolerpromc.ancientcreature.item.custom.HornWhistleItem;
 import com.coolerpromc.ancientcreature.item.custom.MachineUpgradeItem;
 import com.coolerpromc.ancientcreature.item.custom.CreatureArmorItem;
 import com.coolerpromc.ancientcreature.item.custom.CreatureSaddleItem;
+import com.coolerpromc.ancientcreature.item.custom.TransportCapsuleItem;
 import com.coolerpromc.ancientcreature.platform.Services;
 import com.coolerpromc.ancientcreature.platform.util.RegistryHandler;
 import com.coolerpromc.ancientcreature.tag.ModBlockTags;
@@ -66,6 +67,7 @@ public class ModItems {
     public static final RegistryHandler.Items<Item> ARTHROPLEURA_CHITIN = registerItem("arthropleura_chitin", Item::new);
 
     public static final RegistryHandler.Items<HornWhistleItem> HORN_WHISTLE = registerItem("horn_whistle", p -> new HornWhistleItem(p.stacksTo(1)));
+    public static final RegistryHandler.Items<TransportCapsuleItem> TRANSPORT_CAPSULE = registerItem("transport_capsule", p -> new TransportCapsuleItem(p.stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final RegistryHandler.Items<CreatureSaddleItem> CREATURE_SADDLE = registerItem("creature_saddle", p -> new CreatureSaddleItem(p.stacksTo(1)));
     public static final RegistryHandler.Items<CreatureArmorItem> IRON_CREATURE_ARMOR = registerItem("iron_creature_armor", p -> new CreatureArmorItem(CreatureArmorItem.Tier.IRON, p.stacksTo(1)));

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:ichthyosaurus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ichthyosaurus",
+        "mottled": "textures/entity/ichthyosaurus_mottled",
+        "saddle": "textures/entity/gear/ichthyosaurus_saddle",
+        "armor_iron": "textures/entity/gear/ichthyosaurus_armor_iron",
+        "armor_golden": "textures/entity/gear/ichthyosaurus_armor_golden",
+        "armor_diamond": "textures/entity/gear/ichthyosaurus_armor_diamond",
+        "armor_netherite": "textures/entity/gear/ichthyosaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/ichthyosaurus"
+      },
+      "geometry": {
+        "default": "geometry.ichthyosaurus",
+        "skeleton": "geometry.ichthyosaurus.skeleton"
+      },
+      "animations": {
+        "idle": "animation.ichthyosaurus.idle",
+        "walk": "animation.ichthyosaurus.walk",
+        "run": "animation.ichthyosaurus.run",
+        "attack": "animation.ichthyosaurus.attack",
+        "special": "animation.ichthyosaurus.special",
+        "hurt": "animation.ichthyosaurus.hurt",
+        "death": "animation.ichthyosaurus.death",
+        "roar": "animation.ichthyosaurus.roar",
+        "sit": "animation.ichthyosaurus.sit",
+        "look_at": "animation.ichthyosaurus.look_at",
+        "main": "controller.animation.ichthyosaurus.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.ichthyosaurus"
+      ]
+    }
+  }
+}

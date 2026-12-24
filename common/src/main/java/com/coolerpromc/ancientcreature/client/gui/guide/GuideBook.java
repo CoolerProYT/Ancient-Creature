@@ -62,6 +62,7 @@ public final class GuideBook {
         chapters.add(incubation(stacks));
         chapters.add(genetics(stacks));
         chapters.add(creatures(stacks));
+        chapters.add(husbandry(stacks));
         chapters.add(upgrades(stacks));
         chapters.add(automation(stacks));
 
@@ -340,6 +341,25 @@ public final class GuideBook {
         ItemStack stack = ModItems.GENOME_CARTRIDGE_COMPLETED.toStack();
         stack.set(ModDataComponents.SPECIES.get(), com.coolerpromc.ancientcreature.entity.Species.of(species));
         return stack;
+    }
+
+    private static Chapter husbandry(Stacks s) {
+        return new Chapter("husbandry", ModBlocks.FEEDING_TROUGH.toStack(), List.of(
+            h("husbandry.trough"),
+            p("husbandry.trough.1"),
+            s.shaped(ModBlocks.FEEDING_TROUGH.toStack(), new String[]{"P P", "PHP", "SSS"},
+                'P', slot(Items.OAK_PLANKS), 'H', slot(Items.HAY_BLOCK), 'S', slot(Items.OAK_SLAB)),
+            p("husbandry.trough.2"),
+            h("husbandry.capsule"),
+            p("husbandry.capsule.1"),
+            s.shaped(ModItems.TRANSPORT_CAPSULE.toStack(), new String[]{"IGI", "AEA", "IGI"},
+                'I', slot(Items.IRON_INGOT), 'G', slot(Items.GLASS), 'A', slot(Items.AMETHYST_SHARD), 'E', slot(Items.ENDER_PEARL)),
+            h("husbandry.display"),
+            p("husbandry.display.1"),
+            s.shaped(ModBlocks.FOSSIL_DISPLAY.toStack(), new String[]{" B ", " I ", "SSS"},
+                'B', slot(Items.BONE_BLOCK), 'I', slot(Items.IRON_INGOT), 'S', slot(Items.POLISHED_ANDESITE)),
+            p("husbandry.display.2")
+        ));
     }
 
     private static Chapter upgrades(Stacks s) {

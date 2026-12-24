@@ -29,6 +29,7 @@ public final class ModCommonConfig {
     public final ConfigValue<Boolean> comfortEnabled;
     public final ConfigValue<Boolean> hungerEnabled;
     public final ConfigValue<Boolean> ridingRequiresSaddle;
+    public final ConfigValue<Integer> troughRange;
 
     private ModCommonConfig(ConfigBuilder builder){
         cleaningTick = builder.defineInt("FossilCleaningTable.cleaningTick", 100, 1, Integer.MAX_VALUE, "Total processing time for cleaning a fossil fragment or fossil egg");
@@ -47,6 +48,7 @@ public final class ModCommonConfig {
         comfortEnabled = builder.defineBoolean("Creatures.comfort", true, "Track creature comfort (space, company, climate, hunger, pain). Comfortable creatures heal and breed; distressed large ones smash weak enclosures.");
         hungerEnabled = builder.defineBoolean("Creatures.hunger", true, "Whether creatures get hungry. When false every creature stays full: it never starves, never loses comfort to hunger and never hunts animals for food. Food is still used for breeding.");
         electricFenceDamage =builder.defineDouble("Containment.electricFenceDamage", 4.0, 0.0, 100.0, "Damage a fully charged electric fence deals per shock. Weaker charge deals down to half of this.");
+        troughRange = builder.defineInt("FeedingTrough.range", 24, 0, 64, "How far away, in blocks, a creature notices a Feeding Trough. 0 stops creatures from using them.");
         populationRadius = builder.defineInt("Creatures.populationRadius", 64, 8, 256, "Radius in blocks used to count creatures for populationCap.");
     }
 

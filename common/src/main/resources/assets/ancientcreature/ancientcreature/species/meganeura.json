@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "shadow_radius": 0.44,
+  "render_scale": 0.42,
+  "gui": {
+    "scale": 23.4,
+    "translation": [
+      0,
+      -0.2,
+      0
+    ],
+    "rotation": [
+      0,
+      215,
+      0
+    ]
+  }
+}

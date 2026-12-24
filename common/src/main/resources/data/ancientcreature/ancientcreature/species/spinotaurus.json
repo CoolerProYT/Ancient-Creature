@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "loot_table": "ancientcreature:entities/spinotaurus",
+  "entity_category": "land",
+  "physical": {
+    "width": 1.6,
+    "height": 2.5,
+    "eye_height": 1.93
+  },
+  "attributes": {
+    "max_health": 130.0,
+    "movement_speed": 0.28,
+    "attack_damage": 19.0,
+    "attack_knockback": 2.2,
+    "follow_range": 32.0,
+    "knockback_resistance": 0.75,
+    "armor": 7.0
+  },
+  "growth": {
+    "adult_age": 24000,
+    "baby_scale": 0.45,
+    "adult_scale": 1.0
+  },
+  "behavior": {
+    "profile": "ancientcreature:apex_predator"
+  },
+  "spawn": {
+    "incubation_time": 1900
+  },
+  "sounds": {
+    "ambient": "ancientcreature:entity.spinotaurus.ambient",
+    "hurt": "ancientcreature:entity.spinotaurus.hurt",
+    "death": "ancientcreature:entity.spinotaurus.death",
+    "step": "ancientcreature:entity.spinotaurus.step",
+    "attack": "ancientcreature:entity.spinotaurus.attack",
+    "alert": "ancientcreature:entity.spinotaurus.alert",
+    "ambient_interval": 280
+  },
+  "diet": {
+    "items": [
+      "minecraft:beef",
+      "minecraft:porkchop",
+      "minecraft:salmon",
+      "minecraft:cod"
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "weight": 82
+    },
+    {
+      "id": "mottled",
+      "weight": 18
+    }
+  ],
+  "care": {
+    "climate": "warm",
+    "social": "solitary",
+    "space": 420
+  },
+  "riding": {
+    "ability": "charge",
+    "cooldown": 90,
+    "power": 1.2
+  },
+  "hybrid": {
+    "parents": [
+      "ancientcreature:spinosaurus",
+      "ancientcreature:carnotaurus"
+    ]
+  }
+}

@@ -19,15 +19,16 @@ Ancient Creature is a Minecraft mod about paleontology, fossil processing, genet
 - Fossil completeness, fossil damage, DNA integrity, and species identification systems.
 - Animated machinery with custom interfaces and processing sounds.
 - Baby creature capsules that remember the player who released the creature.
+- Feeding Troughs that creatures eat from by themselves, reusable Transport Capsules, and Fossil Display Stands that assemble a skeleton of every species.
 - Capsule-released creatures will not target or retaliate against their owner.
 
 ## Creatures
 
-The bundled roster now contains 31 creatures: 29 reconstructed animals and two lab-made hybrids, the
-Stegoceratops and the Tyrannoraptor. In addition to the detailed creatures below,
+The bundled roster now contains 39 creatures: 36 reconstructed animals and three lab-made hybrids, the
+Stegoceratops, the Tyrannoraptor and the Spinotaurus. In addition to the detailed creatures below,
 the data-driven expansion includes Stegosaurus, Parasaurolophus, Spinosaurus, Carnotaurus, Velociraptor,
 Dilophosaurus, Argentinosaurus, Quetzalcoatlus, Mosasaurus, Plesiosaurus, Dunkleosteus, Smilodon, Woolly
-Mammoth, Woolly Rhinoceros, Dire Wolf, Arthropleura, Allosaurus, Pachycephalosaurus, Gallimimus, Therizinosaurus, Compsognathus and Diplodocus. Each has its own Bedrock Entity geometry, two
+Mammoth, Woolly Rhinoceros, Dire Wolf, Arthropleura, Allosaurus, Pachycephalosaurus, Gallimimus, Therizinosaurus, Compsognathus, Diplodocus, Ichthyosaurus, Archelon, Meganeura, Dodo, Megaloceros, Megatherium and Cave Bear. Each has its own Bedrock Entity geometry, two
 weighted 256×256 skin variants, seven animation clips, an action-aware controller, balanced physical and
 growth data, biome/incubation settings, diet, behavior profile or overrides, and pitched sound palette.
 

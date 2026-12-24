@@ -1748,5 +1748,544 @@
     "sounds": [
       "ancientcreature:entity/diplodocus/step"
     ]
+  },
+  "entity.ichthyosaurus.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.ambient_water",
+        "type": "event",
+        "pitch": 0.72
+      }
+    ]
+  },
+  "entity.ichthyosaurus.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.hurt",
+        "type": "event",
+        "pitch": 0.72
+      }
+    ]
+  },
+  "entity.ichthyosaurus.death": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.death",
+        "type": "event",
+        "pitch": 0.68
+      }
+    ]
+  },
+  "entity.ichthyosaurus.step": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.swim",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "entity.ichthyosaurus.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.attack",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.ichthyosaurus.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.ichthyosaurus.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.play",
+        "type": "event",
+        "pitch": 0.65
+      }
+    ]
+  },
+  "entity.archelon.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.ambient_land",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.archelon.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.hurt",
+        "type": "event",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "entity.archelon.death": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.archelon.step": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.swim",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.archelon.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.egg_crack",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.archelon.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.archelon.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.turtle.ambient_land",
+        "type": "event",
+        "pitch": 0.4,
+        "volume": 1.3
+      }
+    ]
+  },
+  "entity.meganeura.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.meganeura.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.hurt",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.meganeura.death": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.death",
+        "type": "event",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "entity.meganeura.step": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.step",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.meganeura.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.sting",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.meganeura.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.meganeura.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop_aggressive",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.dodo.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.ambient",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.gallimimus.ambient",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "entity.dodo.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "entity.dodo.death": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "entity.dodo.step": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.step",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.dodo.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.attack",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.gallimimus.attack",
+        "type": "event",
+        "pitch": 1.35,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.dodo.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.dodo.alert",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.gallimimus.alert",
+        "type": "event",
+        "pitch": 1.45,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.megaloceros.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.ambient",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "entity.megaloceros.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.hurt",
+        "type": "event",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.megaloceros.death": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.camel.death",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "entity.megaloceros.step": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.step",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.megaloceros.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.ram_impact",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.megaloceros.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.megaloceros.alert",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.triceratops.bellow",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.megatherium.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.megatherium.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.hurt",
+        "type": "event",
+        "pitch": 0.55
+      }
+    ]
+  },
+  "entity.megatherium.death": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "entity.megatherium.step": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.step",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.megatherium.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event",
+        "pitch": 0.85
+      }
+    ]
+  },
+  "entity.megatherium.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.megatherium.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.warning",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.cave_bear.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.cave_bear.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.hurt",
+        "type": "event",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "entity.cave_bear.death": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.death",
+        "type": "event",
+        "pitch": 0.72
+      }
+    ]
+  },
+  "entity.cave_bear.step": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.step",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.cave_bear.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.attack",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.cave_bear.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.cave_bear.alert",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.warning",
+        "type": "event",
+        "pitch": 0.68,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.spinotaurus.ambient": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.ambient",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.ambient",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.ambient",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.spinotaurus.hurt": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.hurt",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.hurt",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.hurt",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.spinotaurus.death": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.death",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.death",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.death",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.spinotaurus.step": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.step",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.step",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.step",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.spinotaurus.attack": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.attack",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.bite",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.attack",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
+  },
+  "entity.spinotaurus.alert": {
+    "subtitle": "subtitles.ancientcreature.entity.spinotaurus.alert",
+    "sounds": [
+      {
+        "name": "ancientcreature:entity.tyrannosaurus_rex.roar",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.1
+      },
+      {
+        "name": "ancientcreature:entity.allosaurus.alert",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 1.1
+      }
+    ]
   }
 }

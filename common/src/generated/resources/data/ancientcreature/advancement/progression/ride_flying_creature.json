@@ -1,0 +1,26 @@
+{
+  "parent": "ancientcreature:progression/ride_creature",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ancientcreature.progression.ride_flying_creature.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "ancientcreature:prehistoric_feather"
+    },
+    "title": {
+      "translate": "advancements.ancientcreature.progression.ride_flying_creature.title"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

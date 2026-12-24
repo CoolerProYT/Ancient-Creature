@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ancientcreature:archelon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/archelon",
+        "mottled": "textures/entity/archelon_mottled",
+        "saddle": "textures/entity/gear/archelon_saddle",
+        "armor_iron": "textures/entity/gear/archelon_armor_iron",
+        "armor_golden": "textures/entity/gear/archelon_armor_golden",
+        "armor_diamond": "textures/entity/gear/archelon_armor_diamond",
+        "armor_netherite": "textures/entity/gear/archelon_armor_netherite",
+        "skeleton": "textures/entity/skeleton/archelon"
+      },
+      "geometry": {
+        "default": "geometry.archelon",
+        "skeleton": "geometry.archelon.skeleton"
+      },
+      "animations": {
+        "idle": "animation.archelon.idle",
+        "walk": "animation.archelon.walk",
+        "run": "animation.archelon.run",
+        "attack": "animation.archelon.attack",
+        "special": "animation.archelon.special",
+        "hurt": "animation.archelon.hurt",
+        "death": "animation.archelon.death",
+        "roar": "animation.archelon.roar",
+        "sit": "animation.archelon.sit",
+        "look_at": "animation.archelon.look_at",
+        "main": "controller.animation.archelon.main"
+      },
+      "scripts": {
+        "animate": [
+          "main"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ancientcreature.archelon"
+      ]
+    }
+  }
+}

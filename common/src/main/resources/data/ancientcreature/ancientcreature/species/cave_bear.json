@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "loot_table": "ancientcreature:entities/cave_bear",
+  "entity_category": "land",
+  "physical": {
+    "width": 1.45,
+    "height": 1.65,
+    "eye_height": 1.4
+  },
+  "attributes": {
+    "max_health": 80,
+    "movement_speed": 0.27,
+    "attack_damage": 14,
+    "attack_knockback": 1.9,
+    "follow_range": 26.0,
+    "knockback_resistance": 0.65,
+    "armor": 4
+  },
+  "growth": {
+    "adult_age": 24000,
+    "baby_scale": 0.45,
+    "adult_scale": 1.0
+  },
+  "behavior": {
+    "profile": "ancientcreature:apex_predator"
+  },
+  "spawn": {
+    "biomes": "#ancientcreature:spawns_cave_bear",
+    "incubation_time": 1400
+  },
+  "sounds": {
+    "ambient": "ancientcreature:entity.cave_bear.ambient",
+    "hurt": "ancientcreature:entity.cave_bear.hurt",
+    "death": "ancientcreature:entity.cave_bear.death",
+    "step": "ancientcreature:entity.cave_bear.step",
+    "attack": "ancientcreature:entity.cave_bear.attack",
+    "alert": "ancientcreature:entity.cave_bear.alert",
+    "ambient_interval": 280
+  },
+  "diet": {
+    "items": [
+      "minecraft:salmon",
+      "minecraft:cod",
+      "minecraft:sweet_berries",
+      "minecraft:honeycomb"
+    ]
+  },
+  "variants": [
+    {
+      "id": "default",
+      "weight": 82
+    },
+    {
+      "id": "mottled",
+      "weight": 18
+    }
+  ],
+  "care": {
+    "climate": "cold",
+    "social": "solitary",
+    "space": 220
+  },
+  "riding": {
+    "ability": "roar",
+    "cooldown": 120,
+    "power": 0.9
+  }
+}

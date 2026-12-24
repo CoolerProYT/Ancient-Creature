@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/pachycephalosaurus_armor_iron",
         "armor_golden": "textures/entity/gear/pachycephalosaurus_armor_golden",
         "armor_diamond": "textures/entity/gear/pachycephalosaurus_armor_diamond",
-        "armor_netherite": "textures/entity/gear/pachycephalosaurus_armor_netherite"
+        "armor_netherite": "textures/entity/gear/pachycephalosaurus_armor_netherite",
+        "skeleton": "textures/entity/skeleton/pachycephalosaurus"
       },
       "geometry": {
-        "default": "geometry.pachycephalosaurus"
+        "default": "geometry.pachycephalosaurus",
+        "skeleton": "geometry.pachycephalosaurus.skeleton"
       },
       "animations": {
         "idle": "animation.pachycephalosaurus.idle",

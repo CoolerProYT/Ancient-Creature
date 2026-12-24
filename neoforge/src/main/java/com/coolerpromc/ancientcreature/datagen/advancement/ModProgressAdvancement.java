@@ -1,5 +1,6 @@
 package com.coolerpromc.ancientcreature.datagen.advancement;
 
+import com.coolerpromc.ancientcreature.advancement.CreatureMilestones;
 import com.coolerpromc.ancientcreature.Constants;
 import com.coolerpromc.ancientcreature.block.ModBlocks;
 import com.coolerpromc.ancientcreature.data.component.ModDataComponents;
@@ -9,6 +10,10 @@ import com.coolerpromc.ancientcreature.item.FossilPart;
 import com.coolerpromc.ancientcreature.item.ModItems;
 import com.coolerpromc.ancientcreature.registry.ModRegistries;
 import com.coolerpromc.ancientcreature.tag.ModItemTags;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.triggers.ImpossibleTrigger;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.world.item.Items;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -110,10 +115,45 @@ public class ModProgressAdvancement implements AdvancementSubProvider {
             "obtain_incubator", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.INCUBATOR.getItem()), consumer
         );
 
-        itemAdvancement(
+        AdvancementHolder revived = itemAdvancement(
             incubator, ModItems.BABY_CREATURE_CAPSULE, "revive_creature", AdvancementType.CHALLENGE,
             "obtain_baby_creature", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.BABY_CREATURE_CAPSULE), consumer
         );
+
+        creatureCare(obtainFossil, revived, consumer);
+    }
+
+    private static void creatureCare(AdvancementHolder obtainFossil, AdvancementHolder revived, Consumer<AdvancementHolder> consumer) {
+        milestone(obtainFossil, ModBlocks.FOSSIL_DISPLAY.getItem(), CreatureMilestones.SKELETON, AdvancementType.GOAL, consumer);
+
+        AdvancementHolder trough = itemAdvancement(
+            revived, ModBlocks.FEEDING_TROUGH.getItem(), "craft_feeding_trough", AdvancementType.TASK,
+            "obtain_feeding_trough", InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.FEEDING_TROUGH.getItem()), consumer
+        );
+        AdvancementHolder content = milestone(trough, Items.GOLDEN_APPLE, CreatureMilestones.CONTENT, AdvancementType.TASK, consumer);
+        milestone(content, ModBlocks.EGG.getItem(), CreatureMilestones.BREED, AdvancementType.GOAL, consumer);
+        milestone(revived, ModItems.TRANSPORT_CAPSULE, CreatureMilestones.CAPTURE, AdvancementType.TASK, consumer);
+
+        AdvancementHolder ride = milestone(revived, ModItems.CREATURE_SADDLE, CreatureMilestones.RIDE, AdvancementType.TASK, consumer);
+        milestone(ride, ModItems.PREHISTORIC_FEATHER, CreatureMilestones.RIDE_FLYING, AdvancementType.GOAL, consumer);
+        milestone(ride, ModItems.MEGALODON_TOOTH, CreatureMilestones.RIDE_AQUATIC, AdvancementType.GOAL, consumer);
+        milestone(ride, ModItems.IRON_CREATURE_ARMOR, CreatureMilestones.ARMOR, AdvancementType.TASK, consumer);
+
+        AdvancementHolder hybrid = milestone(revived, ModItems.GENOME_CARTRIDGE_COMPLETED, CreatureMilestones.HYBRID, AdvancementType.GOAL, consumer);
+        Advancement.Builder everySpecies = Advancement.Builder.advancement()
+            .parent(hybrid)
+            .display(ModItems.FIELD_GUIDE, title(CreatureMilestones.REVIVE_ALL), description(CreatureMilestones.REVIVE_ALL), null, AdvancementType.CHALLENGE, true, true, false)
+            .rewards(AdvancementRewards.Builder.experience(1000));
+        CreatureMilestones.SHIPPED_SPECIES.forEach(species -> everySpecies.addCriterion(species, granted()));
+        everySpecies.save(consumer, Constants.id("progression/" + CreatureMilestones.REVIVE_ALL));
+    }
+
+    private static AdvancementHolder milestone(AdvancementHolder parent, ItemLike icon, String name, AdvancementType type, Consumer<AdvancementHolder> consumer) {
+        return itemAdvancement(parent, icon, name, type, CreatureMilestones.CRITERION, granted(), consumer);
+    }
+
+    private static Criterion<?> granted() {
+        return CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance());
     }
 
     private static AdvancementHolder itemAdvancement(AdvancementHolder parent, ItemLike icon, String name, AdvancementType type, String criterionName, Criterion<?> criterion, Consumer<AdvancementHolder> consumer) {

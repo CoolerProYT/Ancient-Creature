@@ -13,10 +13,12 @@
         "armor_iron": "textures/entity/gear/dire_wolf_armor_iron",
         "armor_golden": "textures/entity/gear/dire_wolf_armor_golden",
         "armor_diamond": "textures/entity/gear/dire_wolf_armor_diamond",
-        "armor_netherite": "textures/entity/gear/dire_wolf_armor_netherite"
+        "armor_netherite": "textures/entity/gear/dire_wolf_armor_netherite",
+        "skeleton": "textures/entity/skeleton/dire_wolf"
       },
       "geometry": {
-        "default": "geometry.dire_wolf"
+        "default": "geometry.dire_wolf",
+        "skeleton": "geometry.dire_wolf.skeleton"
       },
       "animations": {
         "idle": "animation.dire_wolf.idle",
